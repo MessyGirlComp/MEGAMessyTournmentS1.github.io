@@ -238,7 +238,7 @@ const girls = {
         from: "Wait For It",
         mediaSourceType: "Game Show",
         messType: "Gunge",
-        ratings: { appearance: 4, reaction: 5, bravery: 3, messiness: 4.5 },
+        ratings: { appearance: 4, reaction: 3, bravery: 4, messiness: 3 },
         youtube: "https://www.youtube.com/embed/JSC4bHpfB0U?si=FDyyKfe3YMcbByve"
     },
 
@@ -247,14 +247,14 @@ const girls = {
     name: "Rachel",
     age: "",
     bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
+    appearance: "Rachel wears a purple, short-sleeved T-shirt with a simple, casual design. She pairs it with blue denim jeans. Her long blonde hair is pulled back into a high ponytail, with the length of her hair falling down behind her head.",
+	reaction: "Rachel was absolutely thrilled to get gunged and found the whole experience really fun and exciting. Although the gunge was extremely sticky and messy, especially as it covered her from head to toe, she thoroughly enjoyed every moment of it.",
+	status: "Currently Competing",
     group: 1,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
+    ratings: { appearance: "4", reaction: "3.4", bravery: "4", messiness: "3.5" },
     youtube: "https://www.youtube.com/embed/fMsRmZAlrY4?si=Vlsohr6t2xM8i3Ch"
 },
 
@@ -263,14 +263,14 @@ const girls = {
     name: "Grainne",
     age: "",
     bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
+   appearance: "Grainne wears a pink, short-sleeved T-shirt featuring a stair-step design across the front, paired with casual blue denim jeans. Her long black hair is worn down and held back with a small pink hairband.",
+	reaction: "Grainne initially let out a loud yell when the gunge came down, clearly startled by the experience. However, she soon got used to the thick, sticky mixture and ended up happily swimming around in it, enjoying the messy experience.",
+    status: "Currently Competing",
     group: 1,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
+    ratings: { appearance: "4", reaction: "3", bravery: "3.5", messiness: "4" },
     youtube: "https://www.youtube.com/embed/iqQBrCpHbXk?si=inn2LQBtXxMVGqBj"
 },
 
@@ -279,14 +279,15 @@ const girls = {
     name: "Aoife",
     age: "",
     bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
+    appearance: "Aoife wears a short-sleeved brown and white T-shirt paired with blue denim shorts. Her dark brown hair is styled into two short pigtails, each secured with a black hair elastic.",
+
+reaction: "Aoife held her nose as the gunge came down, waving goodbye during the experience. Despite the mess and stickiness, she was clearly happy to get gunged and seemed to enjoy the whole experience.",
+    status: "Currently Competing",
     group: 1,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
+    ratings: { appearance: "3", reaction: "3", bravery: "3", messiness: "3.5" },
     youtube: "https://www.youtube.com/embed/sryGsXPb0KE?si=M7Vu8Fe-gthTZ0iW"
 },
 
@@ -295,14 +296,15 @@ const girls = {
     name: "Hannah",
     age: "",
     bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
+   appearance: "Hannah wears a plain white, short-sleeved T-shirt paired with blue denim jeans. Her long blonde hair is styled into two pigtails, each secured with a small yellow scrunchie.",
+
+reaction: "Hannah looked completely shocked when she ended up in the gunge, clearly surprised by what had happened. However, she soon got over the initial shock and began crawling around in the thick, sticky gunge, getting fully involved in the messy experience.",
+    status: "Currently Competing",
     group: 3,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
+    ratings: { appearance: "3.5", reaction: "2", bravery: "3.5", messiness: "4" },
     youtube: "https://www.youtube.com/embed/QVfE42FnZWY?si=xSe_Va1rxcZjVwjL"
 },
 
@@ -311,14 +313,15 @@ const girls = {
     name: "Carolanne",
     age: "",
     bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
+    appearance: "Carolanne wears a yellow, short-sleeved T-shirt paired with blue denim jeans. Her long blonde hair is styled into two plaited pigtails, hanging down on either side of her head.",
+
+reaction: "Carolanne initially tried to avoid getting covered in gunge by remaining on her feet. However, she eventually ended up in the thick, sticky mixture and began swimming and crawling around in it, getting completely caught up in the messy experience.",
+    status: "Currently Competing",
     group: 3,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
+    ratings: { appearance: "3", reaction: "2.5", bravery: "3", messiness: "3" },
     youtube: "https://www.youtube.com/embed/nIMDUi-m2K4?si=Nbakm7mHzkJg-gYN"
 },
 
