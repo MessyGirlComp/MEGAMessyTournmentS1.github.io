@@ -176,11 +176,18 @@ const MEDIA_SOURCE_TYPES = [
 
 const RATING_MAX = 5;
 
+/*
+    image = file name inside assets/icons/rating/ (relative to the site root).
+    If the image is missing or fails to load, the emoji icon is shown instead.
+*/
+
+const RATING_ICON_FOLDER = "assets/icons/rating/";
+
 const RATING_CATEGORIES = [
-    { key: "appearance", label: "Appearance", icon: "\u2728" },       /* sparkles */
-    { key: "reaction",   label: "Reaction",   icon: "\uD83D\uDE31" }, /* shocked face */
-    { key: "bravery",    label: "Bravery",    icon: "\uD83D\uDCAA" }, /* flexed arm */
-    { key: "messiness",  label: "Messiness",  icon: "\uD83D\uDCA6" }  /* splash drops */
+    { key: "appearance", label: "Appearance", image: "appearance.png", icon: "\u2728" },       /* sparkles */
+    { key: "reaction",   label: "Reaction",   image: "reaction.png",   icon: "\uD83D\uDE31" }, /* shocked face */
+    { key: "bravery",    label: "Bravery",    image: "bravery.png",    icon: "\uD83D\uDCAA" }, /* flexed arm */
+    { key: "messiness",  label: "Messiness",  image: "messiness.png",  icon: "\uD83D\uDCA6" }  /* splash drops */
 ];
 
 

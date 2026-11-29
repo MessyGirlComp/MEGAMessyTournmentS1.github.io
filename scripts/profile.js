@@ -238,8 +238,22 @@ function renderRatings(page, girl) {
 
         const icon = document.createElement("div");
         icon.className = "rating-icon";
-        icon.textContent = category.icon;
         icon.setAttribute("aria-hidden", "true");
+
+        if (category.image) {
+
+            // Custom image from assets/icons/rating/, emoji if it won't load
+            const img = document.createElement("img");
+            img.alt = "";
+            img.src = siteURL(RATING_ICON_FOLDER + category.image);
+            img.addEventListener("error", () => {
+                icon.textContent = category.icon;
+            }, { once: true });
+            icon.appendChild(img);
+
+        } else {
+            icon.textContent = category.icon;
+        }
 
         const label = document.createElement("div");
         label.className = "rating-label";
