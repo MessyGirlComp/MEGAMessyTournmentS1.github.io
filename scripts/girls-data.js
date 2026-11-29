@@ -815,40 +815,8 @@ const girls = {
 },
 
 	
-"049": {
-    id: "049",
-    name: "Ella",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 9,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/KZpoYGXGE6A?si=igldpW4NeMdahrVH"
-},
-
-"050": {
-    id: "050",
-    name: "Zoe",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 9,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/tnwP5QcDIuk?si=ia-Y3E4YaZpIClK5"
-},
-
-"051": {
-    id: "051",
+"037": {
+    id: "037",
     name: "Emily",
     age: "",
     bio: "",
@@ -863,56 +831,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/iUUGzW7Bvvk?si=vtI-uRmwg1bGFRg_"
 },
 
-"052": {
-    id: "052",
-    name: "Olivia",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 9,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/lmPAPHVloqk?si=1kbTE_E1HQzXHsH5"
-},
-
-"053": {
-    id: "053",
-    name: "Lucinda",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 9,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/XhIfY79eBf4?si=j4r0dmIOkiH3TRbc"
-},
-
-"054": {
-    id: "054",
-    name: "Zoe",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 9,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/gw6imhQQ4CQ?si=C9VGLtJt-rfBaggu"
-},
-
-"055": {
-    id: "055",
+"038": {
+    id: "038",
     name: "Kira",
     age: "",
     bio: "",
@@ -927,72 +847,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/6QzZm6f-cy4?si=yCYClLDo4ETNXkKH"
 },
 
-"056": {
-    id: "056",
-    name: "Isabelle",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 10,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/kShi4SmGNig?si=SYqCEMgGSP4vP6xD"
-},
-
-"057": {
-    id: "057",
-    name: "Reha",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 10,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/hXOSh2agaMo?si=vdsVvFvxHztkv0RT"
-},
-
-"058": {
-    id: "058",
-    name: "Eloise",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 10,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/hTHqmOUdIRk?si=Wp-duoSc-WxXPIjc"
-},
-
-"059": {
-    id: "059",
-    name: "Grace",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 10,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/YjbtggvebMU?si=wTgQJYiAuPv5Mymy"
-},
-
-"060": {
-    id: "060",
+"039": {
+    id: "039",
     name: "Avalone",
     age: "",
     bio: "",
@@ -1007,24 +863,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/T0x3POHCv8k?si=bSEfFjyWTI1WqWO5"
 },
 
-"061": {
-    id: "061",
-    name: "Stephany",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 11,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/YI5VAS2thps?si=HLOGQip2q4HWPCBq"
-},
-
-"062": {
-    id: "062",
+"040": {
+    id: "040",
     name: "Sofia",
     age: "",
     bio: "",
@@ -1039,24 +879,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/iJVPTOZB9b8?si=o8LKf5z5BoR9Gaml"
 },
 
-"063": {
-    id: "063",
-    name: "Khadejah",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 11,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/vAFk-BCe2GY?si=cygcEondmst382I5"
-},
-
-"064": {
-    id: "064",
+"041": {
+    id: "041",
     name: "Andriana",
     age: "",
     bio: "",
@@ -1071,8 +895,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/4ZK4JYhWq5Q?si=ZpzopFKx8ApWvjHA"
 },
 
-"065": {
-    id: "065",
+"042": {
+    id: "042",
     name: "Indianna",
     age: "",
     bio: "",
@@ -1087,8 +911,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/h4WvDex1j9E?si=XMp7_lKXFcgZjCc8"
 },
 
-"066": {
-    id: "066",
+"043": {
+    id: "043",
     name: "Kirra",
     age: "",
     bio: "",
@@ -1103,8 +927,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/k1ZaqQfyeGU?si=-LtFnHgz_9RYXRKr"
 },
 
-"067": {
-    id: "067",
+"044": {
+    id: "044",
     name: "Shayla",
     age: "",
     bio: "",
@@ -1119,24 +943,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/ManhYUADgzo?si=0AjaUCMsBi_b-3yZ"
 },
 
-"068": {
-    id: "068",
-    name: "Krystal",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 12,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/mTPjKjZMkeY?si=2uPH6yDrD7Yqh59s"
-},
-
-"069": {
-    id: "069",
+"045": {
+    id: "045",
     name: "Maisie",
     age: "",
     bio: "",
@@ -1151,8 +959,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/QmnJUjKvtSc?si=bX8nY-Vz9EAN0Y6j"
 },
 
-"070": {
-    id: "070",
+"046": {
+    id: "046",
     name: "Juliet",
     age: "",
     bio: "",
@@ -1167,8 +975,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/2uGVw1f2qzk?si=DcRuc3FyWdIvgo4T"
 },
 
-"071": {
-    id: "071",
+"047": {
+    id: "047",
     name: "Breigh-Ellen",
     age: "",
     bio: "",
@@ -1183,56 +991,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/-nKbc9o2C6U?si=XlHNJZ2LtrBhaUnE"
 },
 
-"072": {
-    id: "072",
-    name: "Tahlia",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 12,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/CIFX52bAZsI?si=QoibTY0bQT8dxPWV"
-},
-
-"073": {
-    id: "073",
-    name: "Eloise",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 13,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/qarTHlUji44?si=LnvSd6MrBB75d7mp"
-},
-
-"074": {
-    id: "074",
-    name: "Caprice",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 13,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/lHPdIt3oyk8?si=1wTvLyc1oLxWP3YF"
-},
-
-"075": {
-    id: "075",
+"048": {
+    id: "048",
     name: "Macy",
     age: "",
     bio: "",
@@ -1247,24 +1007,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/UYYLmqByWLg?si=7qNXzK_Gv-p6ZRoP"
 },
 
-"076": {
-    id: "076",
-    name: "Bailey",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 13,
-    from: "Flushed",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/orUD7-ds3Dw?si=gvNVd14jm81HVGhX"
-},
-
-"077": {
-    id: "077",
+"049": {
+    id: "049",
     name: "Makenzie",
     age: "",
     bio: "",
@@ -1279,8 +1023,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/_MaL4HHFPnI?si=2QS3vBrdocPbnMYi"
 },
 
-"078": {
-    id: "078",
+"050": {
+    id: "050",
     name: "Tamara",
     age: "",
     bio: "",
@@ -1295,24 +1039,8 @@ const girls = {
     youtube: "https://www.youtube.com/embed/w1FOtLydsmA?si=cKxelljupqDEQCNI"
 },
 
-"079": {
-   id: "079",
-   name: "Keira",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 14,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/pl371LXXuOw?si=weT7RJVqjtPHkVwU"
-},
-
-"080": {
-   id: "080",
+"051": {
+   id: "051",
    name: "Jade",
    age: "",
    bio: "",
@@ -1327,121 +1055,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/Xqa2Ky4M1rE?si=W17VjYQttineA7tT"
 },
 
-"081": {
-   id: "081",
-   name: "Saskia",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 14,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/8EUyR-P0PfA?si=izbuVTrKbsyoOKQW"
-},
-
-"082": {
-   id: "082",
-   name: "Evie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 14,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/Qz2UFmEyyyQ?si=wA0EeX_xSPzyfXpb"
-},
-
-"083": {
-   id: "083",
-   name: "Girisha",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 14,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/1BT0uLjfLKE?si=kHPXFo6rd3fCagSg"
-},
-
-"084": {
-   id: "084",
-   name: "Eloise",
-   folderName: "Elosie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 14,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/9X1YhY_nHkg?si=2dknihjG5ieVbub2"
-},
-
-"085": {
-   id: "085",
-   name: "Jonty",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 15,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/ahMUd8EkCxk?si=E8TSXx2lbYpUvi7Q"
-},
-
-"086": {
-   id: "086",
-   name: "Emma",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 15,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/7nr97DoNqAM?si=qT6cP9XVEwxwrP5b"
-},
-
-"087": {
-   id: "087",
-   name: "Kyra",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 15,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/p6Jguejj4cQ?si=b1i-O6kqg13qqMQD"
-},
-
-"088": {
-   id: "088",
+"052": {
+   id: "052",
    name: "Aliyah",
    age: "",
    bio: "",
@@ -1456,8 +1071,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/_bXiZBQn-y8?si=LMfmqbNHw3eQiGpA"
 },
 
-"089": {
-   id: "089",
+"053": {
+   id: "053",
    name: "Georgia",
    age: "",
    bio: "",
@@ -1472,8 +1087,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/_ULIaLbQLHY?si=9BiDmnPUOpGF8V5W"
 },
 
-"090": {
-   id: "090",
+"054": {
+   id: "054",
    name: "Rachel",
    age: "",
    bio: "",
@@ -1488,8 +1103,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/5pw5k3DAkPI?si=m90mIihYCRk1WbKi"
 },
 
-"091": {
-   id: "091",
+"055": {
+   id: "055",
    name: "Anika",
    age: "",
    bio: "",
@@ -1504,24 +1119,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/d8fJvtMpt7s?si=iNERAMhQIDlJn72Z"
 },
 
-"092": {
-   id: "092",
-   name: "Harriert",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 16,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/dOMPI-yb9ZY?si=ag5Y4HWAdAifIAg3"
-},
-
-"093": {
-   id: "093",
+"056": {
+   id: "056",
    name: "Emma",
    age: "",
    bio: "",
@@ -1536,8 +1135,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/svXjC2qRVr8?si=VLNxxWUQqYpR06PE"
 },
 
-"094": {
-   id: "094",
+"057": {
+   id: "057",
    name: "Celeste",
    age: "",
    bio: "",
@@ -1552,40 +1151,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/XkHzyS9KwPI?si=sSn1ObVsFLpEj8f_"
 },
 
-"095": {
-   id: "095",
-   name: "Sara",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 16,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/QCT4jYLUrxc?si=RIYfTeZIM1LLVnLq"
-},
-
-"096": {
-   id: "096",
-   name: "Ayesha",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 16,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/N0WwTJN_W74?si=kdlodNsFjaqOjr9E"
-},
-
-"097": {
-   id: "097",
+"058": {
+   id: "058",
    name: "Gracie",
    age: "",
    bio: "",
@@ -1600,40 +1167,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/MOwMFO3DJm4?si=e9e5W7PBIqwGdxKF"
 },
 
-"098": {
-   id: "098",
-   name: "Talei",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 17,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/iI0wljMCbNw?si=a6Tf2-PGzaDzHEUT"
-},
-
-"099": {
-   id: "099",
-   name: "Juliea",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 17,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/dDM92npmT0U?si=Urpylq_q8SoU2eoX"
-},
-
-"100": {
-   id: "100",
+"059": {
+   id: "059",
    name: "Ava",
    age: "",
    bio: "",
@@ -1648,8 +1183,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/VOa0ZHetmhE?si=7XjtM7HDcTpkgt-O"
 },
 
-"101": {
-   id: "101",
+"060": {
+   id: "060",
    name: "Evie",
    age: "",
    bio: "",
@@ -1664,8 +1199,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/k3aHkzaKw8k?si=jZW_UGA1ouswbRaj"
 },
 
-"102": {
-   id: "102",
+"061": {
+   id: "061",
    name: "Sophie",
    age: "",
    bio: "",
@@ -1680,8 +1215,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/eeFYnOtWfSQ?si=vg9J1rB6ZrloAZKN"
 },
 
-"103": {
-   id: "103",
+"062": {
+   id: "062",
    name: "Chloe",
    folderName: "Chole",
    age: "",
@@ -1697,8 +1232,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/juStrYPaTqg?si=I3lIs-Wp0V2kYO9U"
 },
 
-"104": {
-   id: "104",
+"063": {
+   id: "063",
    name: "Hayley",
    age: "",
    bio: "",
@@ -1713,8 +1248,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/BZzrD4BIPRE?si=QZRESVUCHt2pUkIL"
 },
 
-"105": {
-   id: "105",
+"064": {
+   id: "064",
    name: "Emma",
    age: "",
    bio: "",
@@ -1729,24 +1264,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/zUjx8Z8H-jI?si=1I42rLl0bUWLwc-d"
 },
 
-"106": {
-   id: "106",
-   name: "Mikaela",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 18,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/POTIYqlqOc0?si=kp5cdN9a32MEVnMp"
-},
-
-"107": {
-   id: "107",
+"065": {
+   id: "065",
    name: "Uma",
    age: "",
    bio: "",
@@ -1761,8 +1280,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/9DE14lhqFNs?si=thtIgn2Ow5AVFarF"
 },
 
-"108": {
-   id: "108",
+"066": {
+   id: "066",
    name: "Sophie",
    age: "",
    bio: "",
@@ -1777,8 +1296,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/I0xUH2SE2eA?si=whhxxVjvtvzUXsgR"
 },
 
-"109": {
-   id: "109",
+"067": {
+   id: "067",
    name: "Tyla-Bell",
    age: "",
    bio: "",
@@ -1793,120 +1312,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/ut23GTH8YdI?si=qjy5DzV3g-njCPp_"
 },
 
-"110": {
-   id: "110",
-   name: "Maria",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 19,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/h2qSR5AvOhs?si=aL6-tvI1o9MFfKGC"
-},
-
-"111": {
-   id: "111",
-   name: "Scarlett",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 19,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/LtWlN_SOUVg?si=OGZRPgoRlbpR5qql"
-},
-
-"112": {
-   id: "112",
-   name: "Jasmine",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 19,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/0NU6iU7qoSo?si=zcVYFpLxKG-5233d"
-},
-
-"113": {
-   id: "113",
-   name: "Tayla",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 19,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/Y9Q-tQ4sKdk?si=bI0z7h8CTdSab2n2"
-},
-
-"114": {
-   id: "114",
-   name: "Jess D",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 19,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/XKahut5RyZI?si=oB94wUyb6N_2zwQy"
-},
-
-"115": {
-   id: "115",
-   name: "Lacey",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 20,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/UzK5yQ1V6fw?si=b39NsQewBOjxsYzg"
-},
-
-"116": {
-   id: "116",
-   name: "Stevie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 20,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/x8WuyzKJk_w?si=ozcXkRSakYzH5rVi"
-},
-
-"117": {
-   id: "117",
+"068": {
+   id: "068",
    name: "Tali S",
    age: "",
    bio: "",
@@ -1921,40 +1328,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/zBCcM9TZSTo?si=CtTnuvK84KUz5ksH"
 },
 
-"118": {
-   id: "118",
-   name: "Georgia",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 20,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/pZtXbUJ9BGQ?si=rC3Iv5WKqUko8mEx"
-},
-
-"119": {
-   id: "119",
-   name: "Amber",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 20,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/NvmRRAAaTmY?si=4E2eN3qaZpMzCDlk"
-},
-
-"120": {
-   id: "120",
+"069": {
+   id: "069",
    name: "Lily",
    age: "",
    bio: "",
@@ -1969,8 +1344,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/bIbg1kY_ues?si=9g24yaurs7fPAGLy"
 },
 
-"121": {
-   id: "121",
+"070": {
+   id: "070",
    name: "Sasha",
    age: "",
    bio: "",
@@ -1985,8 +1360,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/rxH6MjFhPe4?si=piTEyGgUhojKEG2E"
 },
 
-"122": {
-   id: "122",
+"071": {
+   id: "071",
    name: "Jayde",
    age: "",
    bio: "",
@@ -2001,168 +1376,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/GO0twC1KDPs?si=dvgv1fZM5KBov2pE"
 },
 
-"123": {
-   id: "123",
-   name: "Josephine",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 21,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/UchqHyYqYV0?si=w0voFQE2-CJPr5LL"
-},
-
-"124": {
-   id: "124",
-   name: "Lilly",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 21,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/b_LXLREkmic?si=qGoP_MH7tAev1HJ1"
-},
-
-"125": {
-   id: "125",
-   name: "Emma",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 21,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/2lfrZtVomlM?si=9_CtrO3Ot_BjUFbS"
-},
-
-"126": {
-   id: "126",
-   name: "Mia",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 21,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/Q-kot1FmbD0?si=27wMxhAAcuLEgc9F"
-},
-
-"127": {
-   id: "127",
-   name: "Erin",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 22,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/aAurFi5DlaA?si=TvSfdeOQX0HvrFs8"
-},
-
-"128": {
-   id: "128",
-   name: "Madeline",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 22,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/riseRL7USa0?si=DKfIzJR1JxtTEPsT"
-},
-
-"129": {
-   id: "129",
-   name: "Ashleigh",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 22,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/CysTJ9Ro2S4?si=rx9lROFHjsgam5VT"
-},
-
-"130": {
-   id: "130",
-   name: "Sarah",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 22,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/GyWgOcuqr4U?si=kQxnLlmNqrRPBQ5c"
-},
-
-"131": {
-   id: "131",
-   name: "Sophie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 22,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/2jZGsp-lSKo?si=ytDwlb84kZKcYUvQ"
-},
-
-"132": {
-   id: "132",
-   name: "Hayley",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 22,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/nVnY6NCm-6Y?si=NZnS2-ZkZqDwhMVT"
-},
-
-"133": {
-   id: "133",
+"072": {
+   id: "072",
    name: "Raquel",
    age: "",
    bio: "",
@@ -2177,8 +1392,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/MPciEtPd_Ew?si=eD3wXNoZBSUQ5aUI"
 },
 
-"134": {
-   id: "134",
+"073": {
+   id: "073",
    name: "Scarlett",
    age: "",
    bio: "",
@@ -2193,8 +1408,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/MStUXsZcB9k?si=jdQxQ5JIsdozCjgT"
 },
 
-"135": {
-   id: "135",
+"074": {
+   id: "074",
    name: "Abbey-Rose",
    age: "",
    bio: "",
@@ -2209,8 +1424,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/0zt1OJ5LoA4?si=5wvt2RUPgf5M-bot"
 },
 
-"136": {
-   id: "136",
+"075": {
+   id: "075",
    name: "Lillie",
    age: "",
    bio: "",
@@ -2225,8 +1440,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/ElIRhmW22yA?si=kyZGRknjjAHDLeAS"
 },
 
-"137": {
-   id: "137",
+"076": {
+   id: "076",
    name: "Tyeisha",
    age: "",
    bio: "",
@@ -2241,24 +1456,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/Kr6_7s5PwvA?si=Ry_gUMDnQZYNhqO2"
 },
 
-"138": {
-   id: "138",
-   name: "Claudia",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 23,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/Nq8Kc2vx9r8?si=jlAJyBNR65gG6URZ"
-},
-
-"139": {
-   id: "139",
+"077": {
+   id: "077",
    name: "Andie",
    age: "",
    bio: "",
@@ -2273,152 +1472,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/b3WYJ59PXsI?si=BKWoSn_hWgIgldN0"
 },
 
-"140": {
-   id: "140",
-   name: "Crystal",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 24,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/sCw__LhXuUc?si=NMwthdmSdR8scMBx"
-},
-
-"141": {
-   id: "141",
-   name: "Liv",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 24,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/eAmxuWoR2fo?si=wiPswat74PTJf8AN"
-},
-
-"142": {
-   id: "142",
-   name: "Mia",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 24,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/WVvYsYsoQtY?si=mIRu6734vfD_Uh3J"
-},
-
-"143": {
-   id: "143",
-   name: "Sara",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 24,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/016UkCP3u2Y?si=fd_C-ccrgcgN6DZI"
-},
-
-"144": {
-   id: "144",
-   name: "Sofia",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 24,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/6TpFIHIJa6k?si=o2HPTti2wKNL2hAD"
-},
-
-"145": {
-   id: "145",
-   name: "Zoe",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 25,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/SIGC9Am2kMo?si=5bkkFpF-vFwJJH9G"
-},
-
-"146": {
-   id: "146",
-   name: "Scarlett",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 25,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/uxGbZBGrCQQ?si=xDHSfqGzDnXQ3jV6"
-},
-
-"147": {
-   id: "147",
-   name: "Ella",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 25,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/hxwIiSqiUEs?si=YMTaLeasOkJmtaTK"
-},
-
-"148": {
-   id: "148",
-   name: "Isbella",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 25,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/WKxj1KCvRLM?si=bHEaNSmZJV_5_2eE"
-},
-
-"149": {
-   id: "149",
+"078": {
+   id: "078",
    name: "Grace-Violet",
    age: "",
    bio: "",
@@ -2433,8 +1488,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/m2o7dQly-w4?si=0ngqqXZ-QPVs9MQQ"
 },
 
-"150": {
-   id: "150",
+"079": {
+   id: "079",
    name: "Rheanna",
    age: "",
    bio: "",
@@ -2449,8 +1504,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/O2MjS_GqugY?si=9iqwiaN1DhMQl-U9"
 },
 
-"151": {
-   id: "151",
+"080": {
+   id: "080",
    name: "Lola",
    age: "",
    bio: "",
@@ -2465,8 +1520,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/Dt--Neux1F4?si=kA_gOqZrSxrWKT2s"
 },
 
-"152": {
-   id: "152",
+"081": {
+   id: "081",
    name: "Tayla",
    age: "",
    bio: "",
@@ -2481,56 +1536,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/lxdpQRyFgzw?si=zi7JjbTBfanoD4Sp"
 },
 
-"153": {
-   id: "153",
-   name: "Crystal",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 26,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/G8swGvYHOLg?si=Ab609zWCwibBJoRi"
-},
-
-"154": {
-   id: "154",
-   name: "Amelia R",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 26,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/mX2bktPC3ss?si=kCMGPfMCp4u2zeU7"
-},
-
-"155": {
-   id: "155",
-   name: "Milly",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 26,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/cUL3wjMGsPA?si=NvSQrt2zH4Qd6MuH"
-},
-
-"156": {
-   id: "156",
+"082": {
+   id: "082",
    name: "Danielle",
    age: "",
    bio: "",
@@ -2545,56 +1552,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/k4Vjqgamth8?si=t2mSuso4W1qZi_xF"
 },
 
-"157": {
-   id: "157",
-   name: "Elouise",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 27,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/1w3jt6Ujr_w?si=ZLGbR7ZwKrLtTCdz"
-},
-
-"158": {
-   id: "158",
-   name: "Katie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 27,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/KcHTc49XQxQ?si=zc_ffZzwBqm36XO4"
-},
-
-"159": {
-   id: "159",
-   name: "Amber",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 27,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/hIdZuEPoCI0?si=d6vewRz5i_mCYHl7"
-},
-
-"160": {
-   id: "160",
+"083": {
+   id: "083",
    name: "Tamara",
    age: "",
    bio: "",
@@ -2609,88 +1568,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/GdnWypDGox4?si=KiBK3rgzHeVA3yuj"
 },
 
-"161": {
-   id: "161",
-   name: "Charlotte",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 27,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/L3VAWqNrkHc?si=yQ2eSCLiN-njGUMK"
-},
-
-"162": {
-   id: "162",
-   name: "Chelsea",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 27,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/Ky2Hj-To1Pk?si=CyN2x1jIpCXLM_53"
-},
-
-"163": {
-   id: "163",
-   name: "Millie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 28,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/b4LkvQxna1c?si=gTwCH_P_qr257tdW"
-},
-
-"164": {
-   id: "164",
-   name: "Keira",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 28,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/VRBGf76iN5I?si=vmtWV-GSfe09gwA_"
-},
-
-"165": {
-   id: "165",
-   name: "Amelia",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 28,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/yOtlZ0axp04?si=P5PMNGGbWtaxwmbr"
-},
-
-"166": {
-   id: "166",
+"084": {
+   id: "084",
    name: "Jacquline",
    age: "",
    bio: "",
@@ -2705,40 +1584,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/IExP5jE5QiU?si=gGBpq81YCBqOucbq"
 },
 
-"167": {
-   id: "167",
-   name: "Sasha",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 28,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/iIsKLW7DkWs?si=47Tr8mTRagELoK0W"
-},
-
-"168": {
-   id: "168",
-   name: "Anais",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 28,
-   from: "Flushed",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/B_sGyVZOAm8?si=2G3TPr1E8B2RR5Pm"
-},
-	
-"169": {
-  id: "169",
+"085": {
+  id: "085",
   name: "Daisy",
   age: "",
   bio: "",
@@ -2752,8 +1599,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"170": {
-  id: "170",
+"086": {
+  id: "086",
   name: "Abigale",
   age: "",
   bio: "",
@@ -2767,8 +1614,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"171": {
-  id: "171",
+"087": {
+  id: "087",
   name: "Emma",
   age: "",
   bio: "",
@@ -2782,8 +1629,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"172": {
-  id: "172",
+"088": {
+  id: "088",
   name: "Gemma",
   age: "",
   bio: "",
@@ -2797,8 +1644,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"173": {
-  id: "173",
+"089": {
+  id: "089",
   name: "Katie",
   age: "",
   bio: "",
@@ -2812,8 +1659,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"174": {
-  id: "174",
+"090": {
+  id: "090",
   name: "Chloe",
   folderName: "Chole",
   age: "",
@@ -2828,8 +1675,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"175": {
-  id: "175",
+"091": {
+  id: "091",
   name: "Maddie",
   age: "",
   bio: "",
@@ -2843,8 +1690,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"176": {
-  id: "176",
+"092": {
+  id: "092",
   name: "Star",
   age: "",
   bio: "",
@@ -2858,8 +1705,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"177": {
-  id: "177",
+"093": {
+  id: "093",
   name: "Olivia",
   age: "",
   bio: "",
@@ -2873,8 +1720,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"178": {
-  id: "178",
+"094": {
+  id: "094",
   name: "Yasmine",
   age: "",
   bio: "",
@@ -2888,8 +1735,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"179": {
-  id: "179",
+"095": {
+  id: "095",
   name: "Grace",
   age: "",
   bio: "",
@@ -2903,8 +1750,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"180": {
-  id: "180",
+"096": {
+  id: "096",
   name: "Zoe",
   age: "",
   bio: "",
@@ -2919,8 +1766,8 @@ const girls = {
   youtube: ""
 },
 	
-"181": {
-  id: "181",
+"097": {
+  id: "097",
   name: "Maggie",
   age: "",
   bio: "",
@@ -2934,8 +1781,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"182": {
-  id: "182",
+"098": {
+  id: "098",
   name: "Emma",
   age: "",
   bio: "",
@@ -2949,23 +1796,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"183": {
-  id: "183",
-  name: "Lauren",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 31,
-  from: "Figure It Out",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"184": {
-  id: "184",
+"099": {
+  id: "099",
   name: "Pearl",
   age: "",
   bio: "",
@@ -2979,8 +1811,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"185": {
-  id: "185",
+"100": {
+  id: "100",
   name: "Gentry",
   age: "",
   bio: "",
@@ -2994,23 +1826,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"186": {
-  id: "186",
-  name: "Nadia",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 31,
-  from: "Figure It Out",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"187": {
-  id: "187",
+"101": {
+  id: "101",
   name: "Katie",
   age: "",
   bio: "",
@@ -3024,23 +1841,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"188": {
-  id: "188",
-  name: "Angelina",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 32,
-  from: "Figure It Out",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"189": {
-  id: "189",
+"102": {
+  id: "102",
   name: "Sidney",
   age: "",
   bio: "",
@@ -3054,38 +1856,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"190": {
-  id: "190",
-  name: "Hayley",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 32,
-  from: "Figure It Out",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"191": {
-  id: "191",
-  name: "Melody",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 32,
-  from: "Figure It Out",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"192": {
-  id: "192",
+"103": {
+  id: "103",
   name: "Mallory",
   age: "",
   bio: "",
@@ -3099,8 +1871,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"193": {
-  id: "193",
+"104": {
+  id: "104",
   name: "Gigi",
   age: "",
   bio: "",
@@ -3114,8 +1886,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"194": {
-  id: "194",
+"105": {
+  id: "105",
   name: "Georgia",
   age: "",
   bio: "",
@@ -3129,8 +1901,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"195": {
-  id: "195",
+"106": {
+  id: "106",
   name: "Sarah",
   age: "",
   bio: "",
@@ -3144,8 +1916,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"196": {
-  id: "196",
+"107": {
+  id: "107",
   name: "Taylor",
   age: "",
   bio: "",
@@ -3159,23 +1931,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"197": {
-  id: "197",
-  name: "Clara",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 33,
-  from: "Figure It Out",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"198": {
-  id: "198",
+"108": {
+  id: "108",
   name: "Jazzmyn",
   age: "",
   bio: "",
@@ -3189,8 +1946,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"199": {
-  id: "199",
+"109": {
+  id: "109",
   name: "Peyton",
   age: "",
   bio: "",
@@ -3204,8 +1961,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"200": {
-  id: "200",
+"110": {
+  id: "110",
   name: "Charli",
   age: "",
   bio: "",
@@ -3219,8 +1976,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"201": {
-  id: "201",
+"111": {
+  id: "111",
   name: "Finley",
   age: "",
   bio: "",
@@ -3234,8 +1991,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"202": {
-  id: "202",
+"112": {
+  id: "112",
   name: "Gigi",
   age: "",
   bio: "",
@@ -3249,8 +2006,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"203": {
-  id: "203",
+"113": {
+  id: "113",
   name: "Mertsy",
   age: "",
   bio: "",
@@ -3264,8 +2021,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"204": {
-  id: "204",
+"114": {
+  id: "114",
   name: "Sofia",
   age: "",
   bio: "",
@@ -3279,8 +2036,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"205": {
-  id: "205",
+"115": {
+  id: "115",
   name: "Penelope",
   age: "",
   bio: "",
@@ -3294,8 +2051,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"206": {
-  id: "206",
+"116": {
+  id: "116",
   name: "Addisyn",
   age: "",
   bio: "",
@@ -3309,8 +2066,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"207": {
-  id: "207",
+"117": {
+  id: "117",
   name: "Gigi",
   age: "",
   bio: "",
@@ -3324,8 +2081,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"208": {
-  id: "208",
+"118": {
+  id: "118",
   name: "Beulah",
   age: "",
   bio: "",
@@ -3339,8 +2096,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"209": {
-  id: "209",
+"119": {
+  id: "119",
   name: "TBC",
   age: "",
   bio: "",
@@ -3354,8 +2111,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"210": {
-  id: "210",
+"120": {
+  id: "120",
   name: "TBC",
   age: "",
   bio: "",
@@ -3369,102 +2126,8 @@ const girls = {
   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
-"211": {
-  id: "211",
-  name: "TBC",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 36,
-  from: "4 Downs With Cam Jordan",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"212": {
-  id: "212",
-  name: "TBC",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 36,
-  from: "4 Downs With Cam Jordan",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"213": {
-  id: "213",
-  imageExt: "jpeg",
-  name: "TBC",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 36,
-  from: "4 Downs With Cam Jordan",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"214": {
-  id: "214",
-  imageExt: "jpeg",
-  name: "TBC",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 36,
-  from: "4 Downs With Cam Jordan",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"215": {
-  id: "215",
-  imageExt: "jpeg",
-  name: "TBC",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 36,
-  from: "4 Downs With Cam Jordan",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"216": {
-  id: "216",
-  imageExt: "jpeg",
-  name: "TBC",
-  age: "",
-  bio: "",
-  appearance: "",
-  reaction: "",
-  status: "",
-  group: 36,
-  from: "4 Downs With Cam Jordan",
-  mediaSourceType: "Game Show",
-  messType: "Slime",
-  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-  youtube: ""
-},
-"217": {
-    id: "217",
+"121": {
+    id: "121",
     name: "Lisa Jane",
     age: "",
     bio: "",
@@ -3478,8 +2141,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"218": {
-    id: "218",
+"122": {
+    id: "122",
     name: "Samantha",
     age: "",
     bio: "",
@@ -3493,8 +2156,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"219": {
-    id: "219",
+"123": {
+    id: "123",
     name: "Louise",
     folderName: "Lousie",
     age: "",
@@ -3509,8 +2172,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"220": {
-    id: "220",
+"124": {
+    id: "124",
     name: "Samantha",
     age: "",
     bio: "",
@@ -3524,8 +2187,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"221": {
-    id: "221",
+"125": {
+    id: "125",
     name: "Laicey",
     age: "",
     bio: "",
@@ -3539,8 +2202,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"222": {
-    id: "222",
+"126": {
+    id: "126",
     name: "Dainelle",
     age: "",
     bio: "",
@@ -3555,8 +2218,8 @@ const girls = {
     youtube: ""
 },
 
-"223": {
-    id: "223",
+"127": {
+    id: "127",
     name: "Coco Quinn's",
     age: "",
     bio: "",
@@ -3570,8 +2233,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"224": {
-    id: "224",
+"128": {
+    id: "128",
     name: "SarahDorothyLittle",
     age: "",
     bio: "",
@@ -3585,8 +2248,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"225": {
-    id: "225",
+"129": {
+    id: "129",
     name: "Nicolette Durazzo",
     age: "",
     bio: "",
@@ -3600,8 +2263,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"226": {
-    id: "226",
+"130": {
+    id: "130",
     name: "Sophie Fergi",
     age: "",
     bio: "",
@@ -3615,8 +2278,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"227": {
-    id: "227",
+"131": {
+    id: "131",
     name: "Brooklyn Queen",
     age: "",
     bio: "",
@@ -3630,8 +2293,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"228": {
-    id: "228",
+"132": {
+    id: "132",
     name: "Shiloh Nelson",
     age: "",
     bio: "",
@@ -3645,8 +2308,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"229": {
-    id: "229",
+"133": {
+    id: "133",
     name: "Corinne Joy",
     age: "",
     bio: "",
@@ -3660,8 +2323,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"230": {
-    id: "230",
+"134": {
+    id: "134",
     name: "Indi Star",
     age: "",
     bio: "",
@@ -3675,8 +2338,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"231": {
-    id: "231",
+"135": {
+    id: "135",
     name: "itsdaddysarah",
     age: "",
     bio: "",
@@ -3690,8 +2353,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"232": {
-    id: "232",
+"136": {
+    id: "136",
     name: "Emily Mae Harper",
     age: "",
     bio: "",
@@ -3705,8 +2368,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"233": {
-    id: "233",
+"137": {
+    id: "137",
     name: "Evelyn Reese Harper",
     age: "",
     bio: "",
@@ -3720,8 +2383,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"234": {
-    id: "234",
+"138": {
+    id: "138",
     name: "Pressley Hosbach",
     age: "",
     bio: "",
@@ -3735,8 +2398,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"235": {
-    id: "235",
+"139": {
+    id: "139",
     name: "Noa",
     age: "",
     bio: "",
@@ -3750,8 +2413,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"236": {
-    id: "236",
+"140": {
+    id: "140",
     name: "Daniela",
     age: "",
     bio: "",
@@ -3765,8 +2428,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"237": {
-    id: "237",
+"141": {
+    id: "141",
     name: "Claudia",
     age: "",
     bio: "",
@@ -3780,8 +2443,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"238": {
-    id: "238",
+"142": {
+    id: "142",
     name: "Arantxa Parreño",
     age: "",
     bio: "",
@@ -3795,8 +2458,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"239": {
-    id: "239",
+"143": {
+    id: "143",
     name: "Isbella",
     age: "",
     bio: "",
@@ -3810,8 +2473,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"240": {
-    id: "240",
+"144": {
+    id: "144",
     name: "Cierov",
     age: "",
     bio: "",
@@ -3826,104 +2489,8 @@ const girls = {
     youtube: ""
 },
 
-"241": {
-    id: "241",
-    name: "Noa",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 40,
-    from: "JaJa Show SuperLOL",
-    episode: "N/A",
-    mediaSourceType: "Online",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"242": {
-    id: "242",
-    name: "Daniela",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 40,
-    from: "JaJa Show SuperLOL",
-    episode: "N/A",
-    mediaSourceType: "Online",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"243": {
-    id: "243",
-    name: "Claudia",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 40,
-    from: "JaJa Show SuperLOL",
-    episode: "N/A",
-    mediaSourceType: "Online",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"244": {
-    id: "244",
-    name: "Arantxa Parreño",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 40,
-    from: "JaJa Show SuperLOL",
-    episode: "N/A",
-    mediaSourceType: "Online",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"245": {
-    id: "245",
-    name: "Isbella",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 40,
-    from: "JaJa Show SuperLOL",
-    episode: "N/A",
-    mediaSourceType: "Online",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"246": {
-    id: "246",
-    name: "Cierov",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 40,
-    from: "JaJa Show SuperLOL",
-    episode: "N/A",
-    mediaSourceType: "Online",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"247": {
-    id: "247",
+"145": {
+    id: "145",
     name: "Abigail",
     age: "",
     bio: "",
@@ -3938,8 +2505,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"248": {
-    id: "248",
+"146": {
+    id: "146",
     name: "Ceriane",
     age: "",
     bio: "",
@@ -3954,8 +2521,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"249": {
-    id: "249",
+"147": {
+    id: "147",
     name: "Hannah T",
     age: "",
     bio: "",
@@ -3970,8 +2537,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"250": {
-    id: "250",
+"148": {
+    id: "148",
     name: "Hannah C",
     age: "",
     bio: "",
@@ -3986,8 +2553,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"251": {
-    id: "251",
+"149": {
+    id: "149",
     name: "Sarah",
     age: "",
     bio: "",
@@ -4002,8 +2569,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"252": {
-    id: "252",
+"150": {
+    id: "150",
     name: "Megan",
     age: "",
     bio: "",
@@ -4018,8 +2585,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"253": {
-    id: "253",
+"151": {
+    id: "151",
     name: "Megan",
     age: "",
     bio: "",
@@ -4034,8 +2601,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"254": {
-    id: "254",
+"152": {
+    id: "152",
     name: "Ruby",
     age: "",
     bio: "",
@@ -4050,8 +2617,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"255": {
-    id: "255",
+"153": {
+    id: "153",
     name: "Shannon",
     age: "",
     bio: "",
@@ -4066,8 +2633,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"256": {
-    id: "256",
+"154": {
+    id: "154",
     name: "Jessica",
     age: "",
     bio: "",
@@ -4082,56 +2649,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"257": {
-    id: "257",
-    name: "Megan",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 42,
-    from: "Keep Your Enemies Close",
-    episode: "S1E12",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"258": {
-    id: "258",
-    name: "Navjoyt",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 42,
-    from: "Keep Your Enemies Close",
-    episode: "S1E10",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"259": {
-    id: "259",
-    name: "Megen",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 43,
-    from: "Keep Your Enemies Close",
-    episode: "S1E10",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"260": {
-    id: "260",
+"155": {
+    id: "155",
     name: "Leah",
     age: "",
     bio: "",
@@ -4146,8 +2665,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"261": {
-    id: "261",
+"156": {
+    id: "156",
     name: "Lydia",
     age: "",
     bio: "",
@@ -4162,8 +2681,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"262": {
-    id: "262",
+"157": {
+    id: "157",
     name: "Phoebe",
     age: "",
     bio: "",
@@ -4178,8 +2697,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"263": {
-    id: "263",
+"158": {
+    id: "158",
     name: "Claire",
     age: "",
     bio: "",
@@ -4194,8 +2713,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"264": {
-    id: "264",
+"159": {
+    id: "159",
     name: "Amy",
     age: "",
     bio: "",
@@ -4210,8 +2729,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"265": {
-    id: "265",
+"160": {
+    id: "160",
     name: "Sophie",
     age: "",
     bio: "",
@@ -4226,8 +2745,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"266": {
-    id: "266",
+"161": {
+    id: "161",
     name: "Lois",
     age: "",
     bio: "",
@@ -4242,8 +2761,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"267": {
-    id: "267",
+"162": {
+    id: "162",
     name: "Kayleigh",
     age: "",
     bio: "",
@@ -4258,8 +2777,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"268": {
-    id: "268",
+"163": {
+    id: "163",
     name: "Savannah",
     age: "",
     bio: "",
@@ -4274,8 +2793,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"269": {
-    id: "269",
+"164": {
+    id: "164",
     name: "Greta",
     age: "",
     bio: "",
@@ -4290,8 +2809,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"270": {
-    id: "270",
+"165": {
+    id: "165",
     name: "Maria",
     age: "",
     bio: "",
@@ -4306,8 +2825,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"271": {
-    id: "271",
+"166": {
+    id: "166",
     name: "Nicole",
     age: "",
     bio: "",
@@ -4322,8 +2841,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"272": {
-    id: "272",
+"167": {
+    id: "167",
     name: "Eva",
     age: "",
     bio: "",
@@ -4338,8 +2857,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"273": {
-    id: "273",
+"168": {
+    id: "168",
     name: "Emma",
     age: "",
     bio: "",
@@ -4354,8 +2873,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"274": {
-    id: "274",
+"169": {
+    id: "169",
     name: "Sukyella",
     age: "",
     bio: "",
@@ -4370,24 +2889,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"275": {
-    id: "275",
-    name: "Josephine",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 45,
-    from: "Keep Your Enemies Close",
-    episode: "S2E10",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"276": {
-    id: "276",
+"170": {
+    id: "170",
     name: "Kiera",
     age: "",
     bio: "",
@@ -4402,8 +2905,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"277": {
-    id: "277",
+"171": {
+    id: "171",
     name: "Emily",
     age: "",
     bio: "",
@@ -4418,24 +2921,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"278": {
-    id: "278",
-    name: "Summer",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 46,
-    from: "Keep Your Enemies Close",
-    episode: "S2E11",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-},
-"279": {
-    id: "279",
+"172": {
+    id: "172",
     name: "Luciana",
     age: "",
     bio: "",
@@ -4450,8 +2937,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"280": {
-    id: "280",
+"173": {
+    id: "173",
     name: "Shaydie",
     age: "",
     bio: "",
@@ -4466,8 +2953,8 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"281": {
-    id: "281",
+"174": {
+    id: "174",
     name: "Sophie",
     age: "",
     bio: "",
@@ -4482,23 +2969,6 @@ const girls = {
     ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
-"282": {
-    id: "282",
-    name: "Tori",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "Currently Competing",
-    group: 46,
-    from: "Keep Your Enemies Close",
-    episode: "S2E13",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: ""
-}
-
 };
 
 
