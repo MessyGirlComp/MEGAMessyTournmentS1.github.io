@@ -163,6 +163,28 @@ const MEDIA_SOURCE_TYPES = [
 
 
 /* =========================================================
+   RATINGS (shown above the video on the profile page)
+   ---------------------------------------------------------
+   Each girl can have a "ratings" object with a score out of 5
+   for each key below (halves such as 3.5 are fine), e.g.
+
+       ratings: { appearance: 4, reaction: 5, bravery: 3, messiness: 4.5 }
+
+   Girls with no ratings simply don't show the section.
+   To rename a category or change its icon, edit it here.
+========================================================= */
+
+const RATING_MAX = 5;
+
+const RATING_CATEGORIES = [
+    { key: "appearance", label: "Appearance", icon: "\u2728" },       /* sparkles */
+    { key: "reaction",   label: "Reaction",   icon: "\uD83D\uDE31" }, /* shocked face */
+    { key: "bravery",    label: "Bravery",    icon: "\uD83D\uDCAA" }, /* flexed arm */
+    { key: "messiness",  label: "Messiness",  icon: "\uD83D\uDCA6" }  /* splash drops */
+];
+
+
+/* =========================================================
    VOTING
    Votes are stored in Supabase. See votes.js and
    supabase-config.js (no per-group links needed any more).
@@ -187,6 +209,8 @@ const MEDIA_SOURCE_TYPES = [
    from             title of the source (show / video / etc.)
    mediaSourceType  one of MEDIA_SOURCE_TYPES
    messType         one of MESS_TYPES
+   folderName       (optional) name used in the image folder if it differs from name
+   ratings          (optional) scores out of 5, keyed by RATING_CATEGORIES
    imageExt         (optional) image extension if not png, e.g. "jpeg"
    youtube          YouTube EMBED link, used directly as the
                     iframe src:
@@ -207,6 +231,7 @@ const girls = {
         from: "Wait For It",
         mediaSourceType: "Game Show",
         messType: "Gunge",
+        ratings: { appearance: 4, reaction: 5, bravery: 3, messiness: 4.5 },
         youtube: "https://www.youtube.com/embed/JSC4bHpfB0U?si=FDyyKfe3YMcbByve"
     },
 
@@ -222,6 +247,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/fMsRmZAlrY4?si=Vlsohr6t2xM8i3Ch"
 },
 
@@ -237,6 +263,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/iqQBrCpHbXk?si=inn2LQBtXxMVGqBj"
 },
 
@@ -252,6 +279,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/sryGsXPb0KE?si=M7Vu8Fe-gthTZ0iW"
 },
 
@@ -267,6 +295,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/QVfE42FnZWY?si=xSe_Va1rxcZjVwjL"
 },
 
@@ -282,6 +311,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/nIMDUi-m2K4?si=Nbakm7mHzkJg-gYN"
 },
 
@@ -297,6 +327,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/kKAIEeMqLrQ?si=ZvGdt6X2ZEyR1RHj"
 },
 
@@ -312,6 +343,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/isXSRtTXQ3M?si=JEvreLlZIweYioAs"
 },
 
@@ -327,6 +359,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/OsfYp148xK4?si=MvhwMzFCMzrCepW_"
 },
 
@@ -342,6 +375,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/ZXGCDefr9qI?si=d1L58IgK4w0BMjF-"
 },
 
@@ -357,6 +391,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/uCkR3f9hWqI?si=ru0r-bhovqhE87Qj"
 },
 
@@ -372,6 +407,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/KpcyZCY0l3M?si=je1JmOzIC1TYh6SY"
 },
 
@@ -387,6 +423,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/VWLBGfyvyFs?si=cx7NuJMByRM67dpw"
 },
 
@@ -402,6 +439,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/Qplc2ZZPKYY?si=QbUTuFhwVMi7ZHRf"
 },
 
@@ -417,6 +455,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/eWVyC3JTrfA?si=-8fn-ethp5G17Vmc"
 },
 
@@ -426,11 +465,13 @@ const girls = {
     age: "",
     bio: "",
     appearance: "",
+    reaction: "",
     status: "",
     group: 3,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/c6VBnIUw8I8?si=xryvcvakzKK4uxxw"
 },
 
@@ -446,6 +487,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/dI0eIJIvfs4?si=Zsd5ntW44O2NvZxt"
 },
 
@@ -461,6 +503,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/KEh8gkDbioY?si=Loa06JhRzp9udEEI"
 },
 
@@ -476,6 +519,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/xocCpo2WsgQ?si=rJo7_EYw4cWwpKxY"
 },
 
@@ -491,6 +535,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/6ZOlgX95olg?si=bILQHkMQu6VC6Crm"
 },
 
@@ -506,6 +551,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/me2URuHKePk?si=eeIRbIHSN6YYVSfO"
 },
 
@@ -521,6 +567,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/vNfVRqUUXUw?si=ukrhvKr_BUqDow8A"
 },
 
@@ -536,6 +583,7 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/azx9F7hTthw?si=gQQIx1PcSjQqhuxG"
 },
 
@@ -551,12 +599,14 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/TbDwL7FbCCI?si=XUZcJzV54HPkGWIh"
 },
 
 	"025": {
    id: "025",
-   name: "Carloline",
+   name: "Caroline",
+   folderName: "Carloline",
    age: "",
    bio: "",
    appearance: "",
@@ -566,6 +616,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Zhf_whyeZac"
 },
 
@@ -581,6 +632,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Food",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/AjktkdpamUg"
 },
 
@@ -596,6 +648,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/VrwQQ91CI0w"
 },
 
@@ -611,6 +664,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/rKVPR0VJIas"
 },
 
@@ -626,6 +680,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Water",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/ZKfGwuXLkcc"
 },
 
@@ -641,6 +696,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/_E77kfSLzFM"
 },
 
@@ -656,6 +712,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/zR530PImvL0"
 },
 
@@ -671,6 +728,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Food",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/FGT8jDJinBM"
 },
 
@@ -686,6 +744,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Food",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/fSw6IF2Vt2U"
 },
 
@@ -701,6 +760,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Food",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/2Tp-UB4fcDM"
 },
 
@@ -716,6 +776,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/waRWtKV7ags"
 },
 
@@ -731,6 +792,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Other",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Ck-_bQ50dHA"
 },
 
@@ -746,6 +808,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/hBnLT8K4wPY"
 },
 
@@ -761,6 +824,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/C5lLhxhAcwM"
 },
 
@@ -776,6 +840,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Food",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/QNgzB0YbK_A"
 },
 
@@ -791,6 +856,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Food",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/GRWjuRieS-M"
 },
 
@@ -806,6 +872,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Food",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/oAfbwBEq-EY"
 },
 
@@ -821,6 +888,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/2s9CYALX0kU"
 },
 
@@ -836,6 +904,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/VJS_PFKD2Us"
 },
 
@@ -851,6 +920,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/g2APyuk9zcw"
 },
 
@@ -866,6 +936,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Slime",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/kkbbZtphzRA"
 },
 
@@ -881,6 +952,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/zcdPdeOGNXo"
 },
 
@@ -896,6 +968,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Water",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/mfDCU8j66o4"
 },
 
@@ -911,6 +984,7 @@ const girls = {
    from: "Dick and Dom",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/rsSp2aWyLyo"
 },
 
@@ -927,6 +1001,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/KZpoYGXGE6A?si=igldpW4NeMdahrVH"
 },
 
@@ -942,6 +1017,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/tnwP5QcDIuk?si=ia-Y3E4YaZpIClK5"
 },
 
@@ -957,6 +1033,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/iUUGzW7Bvvk?si=vtI-uRmwg1bGFRg_"
 },
 
@@ -972,6 +1049,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/lmPAPHVloqk?si=1kbTE_E1HQzXHsH5"
 },
 
@@ -987,6 +1065,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/XhIfY79eBf4?si=j4r0dmIOkiH3TRbc"
 },
 
@@ -1002,6 +1081,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/gw6imhQQ4CQ?si=C9VGLtJt-rfBaggu"
 },
 
@@ -1017,6 +1097,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/6QzZm6f-cy4?si=yCYClLDo4ETNXkKH"
 },
 
@@ -1032,6 +1113,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/kShi4SmGNig?si=SYqCEMgGSP4vP6xD"
 },
 
@@ -1047,6 +1129,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/hXOSh2agaMo?si=vdsVvFvxHztkv0RT"
 },
 
@@ -1062,6 +1145,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/hTHqmOUdIRk?si=Wp-duoSc-WxXPIjc"
 },
 
@@ -1077,6 +1161,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/YjbtggvebMU?si=wTgQJYiAuPv5Mymy"
 },
 
@@ -1092,6 +1177,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/T0x3POHCv8k?si=bSEfFjyWTI1WqWO5"
 },
 
@@ -1107,6 +1193,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/YI5VAS2thps?si=HLOGQip2q4HWPCBq"
 },
 
@@ -1122,6 +1209,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/iJVPTOZB9b8?si=o8LKf5z5BoR9Gaml"
 },
 
@@ -1137,6 +1225,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/vAFk-BCe2GY?si=cygcEondmst382I5"
 },
 
@@ -1152,6 +1241,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/4ZK4JYhWq5Q?si=ZpzopFKx8ApWvjHA"
 },
 
@@ -1167,6 +1257,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/h4WvDex1j9E?si=XMp7_lKXFcgZjCc8"
 },
 
@@ -1182,6 +1273,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/k1ZaqQfyeGU?si=-LtFnHgz_9RYXRKr"
 },
 
@@ -1197,6 +1289,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/ManhYUADgzo?si=0AjaUCMsBi_b-3yZ"
 },
 
@@ -1212,6 +1305,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/mTPjKjZMkeY?si=2uPH6yDrD7Yqh59s"
 },
 
@@ -1227,6 +1321,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/QmnJUjKvtSc?si=bX8nY-Vz9EAN0Y6j"
 },
 
@@ -1242,6 +1337,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/2uGVw1f2qzk?si=DcRuc3FyWdIvgo4T"
 },
 
@@ -1257,6 +1353,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/-nKbc9o2C6U?si=XlHNJZ2LtrBhaUnE"
 },
 
@@ -1272,6 +1369,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/CIFX52bAZsI?si=QoibTY0bQT8dxPWV"
 },
 
@@ -1287,6 +1385,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/qarTHlUji44?si=LnvSd6MrBB75d7mp"
 },
 
@@ -1302,6 +1401,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/lHPdIt3oyk8?si=1wTvLyc1oLxWP3YF"
 },
 
@@ -1317,6 +1417,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/UYYLmqByWLg?si=7qNXzK_Gv-p6ZRoP"
 },
 
@@ -1332,6 +1433,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/orUD7-ds3Dw?si=gvNVd14jm81HVGhX"
 },
 
@@ -1347,6 +1449,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/_MaL4HHFPnI?si=2QS3vBrdocPbnMYi"
 },
 
@@ -1362,6 +1465,7 @@ const girls = {
     from: "Flushed",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: "https://www.youtube.com/embed/w1FOtLydsmA?si=cKxelljupqDEQCNI"
 },
 
@@ -1377,6 +1481,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/pl371LXXuOw?si=weT7RJVqjtPHkVwU"
 },
 
@@ -1392,6 +1497,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Xqa2Ky4M1rE?si=W17VjYQttineA7tT"
 },
 
@@ -1407,6 +1513,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/8EUyR-P0PfA?si=izbuVTrKbsyoOKQW"
 },
 
@@ -1422,6 +1529,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Qz2UFmEyyyQ?si=wA0EeX_xSPzyfXpb"
 },
 
@@ -1437,12 +1545,14 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/1BT0uLjfLKE?si=kHPXFo6rd3fCagSg"
 },
 
 "084": {
    id: "084",
-   name: "Elosie",
+   name: "Eloise",
+   folderName: "Elosie",
    age: "",
    bio: "",
    appearance: "",
@@ -1452,6 +1562,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/9X1YhY_nHkg?si=2dknihjG5ieVbub2"
 },
 
@@ -1467,6 +1578,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/ahMUd8EkCxk?si=E8TSXx2lbYpUvi7Q"
 },
 
@@ -1482,6 +1594,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/7nr97DoNqAM?si=qT6cP9XVEwxwrP5b"
 },
 
@@ -1497,6 +1610,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/p6Jguejj4cQ?si=b1i-O6kqg13qqMQD"
 },
 
@@ -1512,6 +1626,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/_bXiZBQn-y8?si=LMfmqbNHw3eQiGpA"
 },
 
@@ -1527,6 +1642,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/_ULIaLbQLHY?si=9BiDmnPUOpGF8V5W"
 },
 
@@ -1542,6 +1658,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/5pw5k3DAkPI?si=m90mIihYCRk1WbKi"
 },
 
@@ -1557,6 +1674,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/d8fJvtMpt7s?si=iNERAMhQIDlJn72Z"
 },
 
@@ -1572,6 +1690,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/dOMPI-yb9ZY?si=ag5Y4HWAdAifIAg3"
 },
 
@@ -1587,6 +1706,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/svXjC2qRVr8?si=VLNxxWUQqYpR06PE"
 },
 
@@ -1602,6 +1722,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/XkHzyS9KwPI?si=sSn1ObVsFLpEj8f_"
 },
 
@@ -1617,6 +1738,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/QCT4jYLUrxc?si=RIYfTeZIM1LLVnLq"
 },
 
@@ -1632,6 +1754,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/N0WwTJN_W74?si=kdlodNsFjaqOjr9E"
 },
 
@@ -1647,6 +1770,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/MOwMFO3DJm4?si=e9e5W7PBIqwGdxKF"
 },
 
@@ -1662,6 +1786,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/iI0wljMCbNw?si=a6Tf2-PGzaDzHEUT"
 },
 
@@ -1677,6 +1802,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/dDM92npmT0U?si=Urpylq_q8SoU2eoX"
 },
 
@@ -1692,6 +1818,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/VOa0ZHetmhE?si=7XjtM7HDcTpkgt-O"
 },
 
@@ -1707,6 +1834,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/k3aHkzaKw8k?si=jZW_UGA1ouswbRaj"
 },
 
@@ -1722,12 +1850,14 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/eeFYnOtWfSQ?si=vg9J1rB6ZrloAZKN"
 },
 
 "103": {
    id: "103",
-   name: "Chole",
+   name: "Chloe",
+   folderName: "Chole",
    age: "",
    bio: "",
    appearance: "",
@@ -1737,6 +1867,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/juStrYPaTqg?si=I3lIs-Wp0V2kYO9U"
 },
 
@@ -1752,6 +1883,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/BZzrD4BIPRE?si=QZRESVUCHt2pUkIL"
 },
 
@@ -1767,6 +1899,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/zUjx8Z8H-jI?si=1I42rLl0bUWLwc-d"
 },
 
@@ -1782,6 +1915,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/POTIYqlqOc0?si=kp5cdN9a32MEVnMp"
 },
 
@@ -1797,6 +1931,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/9DE14lhqFNs?si=thtIgn2Ow5AVFarF"
 },
 
@@ -1812,6 +1947,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/I0xUH2SE2eA?si=whhxxVjvtvzUXsgR"
 },
 
@@ -1827,6 +1963,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/ut23GTH8YdI?si=qjy5DzV3g-njCPp_"
 },
 
@@ -1842,6 +1979,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/h2qSR5AvOhs?si=aL6-tvI1o9MFfKGC"
 },
 
@@ -1857,6 +1995,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/LtWlN_SOUVg?si=OGZRPgoRlbpR5qql"
 },
 
@@ -1872,6 +2011,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/0NU6iU7qoSo?si=zcVYFpLxKG-5233d"
 },
 
@@ -1887,6 +2027,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Y9Q-tQ4sKdk?si=bI0z7h8CTdSab2n2"
 },
 
@@ -1902,6 +2043,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/XKahut5RyZI?si=oB94wUyb6N_2zwQy"
 },
 
@@ -1917,6 +2059,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/UzK5yQ1V6fw?si=b39NsQewBOjxsYzg"
 },
 
@@ -1932,6 +2075,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/x8WuyzKJk_w?si=ozcXkRSakYzH5rVi"
 },
 
@@ -1947,6 +2091,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/zBCcM9TZSTo?si=CtTnuvK84KUz5ksH"
 },
 
@@ -1962,6 +2107,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/pZtXbUJ9BGQ?si=rC3Iv5WKqUko8mEx"
 },
 
@@ -1977,6 +2123,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/NvmRRAAaTmY?si=4E2eN3qaZpMzCDlk"
 },
 
@@ -1992,6 +2139,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/bIbg1kY_ues?si=9g24yaurs7fPAGLy"
 },
 
@@ -2007,6 +2155,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/rxH6MjFhPe4?si=piTEyGgUhojKEG2E"
 },
 
@@ -2022,6 +2171,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/GO0twC1KDPs?si=dvgv1fZM5KBov2pE"
 },
 
@@ -2037,6 +2187,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/UchqHyYqYV0?si=w0voFQE2-CJPr5LL"
 },
 
@@ -2052,6 +2203,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/b_LXLREkmic?si=qGoP_MH7tAev1HJ1"
 },
 
@@ -2067,6 +2219,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/2lfrZtVomlM?si=9_CtrO3Ot_BjUFbS"
 },
 
@@ -2082,6 +2235,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Q-kot1FmbD0?si=27wMxhAAcuLEgc9F"
 },
 
@@ -2097,6 +2251,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/aAurFi5DlaA?si=TvSfdeOQX0HvrFs8"
 },
 
@@ -2112,6 +2267,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/riseRL7USa0?si=DKfIzJR1JxtTEPsT"
 },
 
@@ -2127,6 +2283,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/CysTJ9Ro2S4?si=rx9lROFHjsgam5VT"
 },
 
@@ -2142,6 +2299,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/GyWgOcuqr4U?si=kQxnLlmNqrRPBQ5c"
 },
 
@@ -2157,6 +2315,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/2jZGsp-lSKo?si=ytDwlb84kZKcYUvQ"
 },
 
@@ -2172,6 +2331,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/nVnY6NCm-6Y?si=NZnS2-ZkZqDwhMVT"
 },
 
@@ -2187,6 +2347,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/MPciEtPd_Ew?si=eD3wXNoZBSUQ5aUI"
 },
 
@@ -2202,6 +2363,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/MStUXsZcB9k?si=jdQxQ5JIsdozCjgT"
 },
 
@@ -2217,6 +2379,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/0zt1OJ5LoA4?si=5wvt2RUPgf5M-bot"
 },
 
@@ -2226,11 +2389,13 @@ const girls = {
    age: "",
    bio: "",
    appearance: "",
+   reaction: "",
    status: "",
    group: 23,
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/ElIRhmW22yA?si=kyZGRknjjAHDLeAS"
 },
 
@@ -2246,6 +2411,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Kr6_7s5PwvA?si=Ry_gUMDnQZYNhqO2"
 },
 
@@ -2261,6 +2427,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Nq8Kc2vx9r8?si=jlAJyBNR65gG6URZ"
 },
 
@@ -2276,6 +2443,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/b3WYJ59PXsI?si=BKWoSn_hWgIgldN0"
 },
 
@@ -2291,6 +2459,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/sCw__LhXuUc?si=NMwthdmSdR8scMBx"
 },
 
@@ -2306,6 +2475,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/eAmxuWoR2fo?si=wiPswat74PTJf8AN"
 },
 
@@ -2321,6 +2491,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/WVvYsYsoQtY?si=mIRu6734vfD_Uh3J"
 },
 
@@ -2336,6 +2507,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/016UkCP3u2Y?si=fd_C-ccrgcgN6DZI"
 },
 
@@ -2351,6 +2523,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/6TpFIHIJa6k?si=o2HPTti2wKNL2hAD"
 },
 
@@ -2366,6 +2539,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/SIGC9Am2kMo?si=5bkkFpF-vFwJJH9G"
 },
 
@@ -2381,6 +2555,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/uxGbZBGrCQQ?si=xDHSfqGzDnXQ3jV6"
 },
 
@@ -2396,6 +2571,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/hxwIiSqiUEs?si=YMTaLeasOkJmtaTK"
 },
 
@@ -2411,6 +2587,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/WKxj1KCvRLM?si=bHEaNSmZJV_5_2eE"
 },
 
@@ -2426,6 +2603,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/m2o7dQly-w4?si=0ngqqXZ-QPVs9MQQ"
 },
 
@@ -2441,6 +2619,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/O2MjS_GqugY?si=9iqwiaN1DhMQl-U9"
 },
 
@@ -2456,6 +2635,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Dt--Neux1F4?si=kA_gOqZrSxrWKT2s"
 },
 
@@ -2471,6 +2651,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/lxdpQRyFgzw?si=zi7JjbTBfanoD4Sp"
 },
 
@@ -2486,6 +2667,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/G8swGvYHOLg?si=Ab609zWCwibBJoRi"
 },
 
@@ -2501,6 +2683,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/mX2bktPC3ss?si=kCMGPfMCp4u2zeU7"
 },
 
@@ -2516,6 +2699,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/cUL3wjMGsPA?si=NvSQrt2zH4Qd6MuH"
 },
 
@@ -2531,6 +2715,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/k4Vjqgamth8?si=t2mSuso4W1qZi_xF"
 },
 
@@ -2546,6 +2731,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/1w3jt6Ujr_w?si=ZLGbR7ZwKrLtTCdz"
 },
 
@@ -2561,6 +2747,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/KcHTc49XQxQ?si=zc_ffZzwBqm36XO4"
 },
 
@@ -2576,6 +2763,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/hIdZuEPoCI0?si=d6vewRz5i_mCYHl7"
 },
 
@@ -2591,6 +2779,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/GdnWypDGox4?si=KiBK3rgzHeVA3yuj"
 },
 
@@ -2606,6 +2795,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/L3VAWqNrkHc?si=yQ2eSCLiN-njGUMK"
 },
 
@@ -2621,6 +2811,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/Ky2Hj-To1Pk?si=CyN2x1jIpCXLM_53"
 },
 
@@ -2636,6 +2827,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/b4LkvQxna1c?si=gTwCH_P_qr257tdW"
 },
 
@@ -2651,6 +2843,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/VRBGf76iN5I?si=vmtWV-GSfe09gwA_"
 },
 
@@ -2666,6 +2859,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/yOtlZ0axp04?si=P5PMNGGbWtaxwmbr"
 },
 
@@ -2681,6 +2875,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/IExP5jE5QiU?si=gGBpq81YCBqOucbq"
 },
 
@@ -2696,6 +2891,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/iIsKLW7DkWs?si=47Tr8mTRagELoK0W"
 },
 
@@ -2711,6 +2907,7 @@ const girls = {
    from: "Flushed",
    mediaSourceType: "Game Show",
    messType: "Gunge",
+   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/B_sGyVZOAm8?si=2G3TPr1E8B2RR5Pm"
 },
 	
@@ -2726,6 +2923,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "170": {
@@ -2740,6 +2938,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "171": {
@@ -2754,6 +2953,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "172": {
@@ -2768,6 +2968,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "173": {
@@ -2782,11 +2983,13 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "174": {
   id: "174",
-  name: "Chole",
+  name: "Chloe",
+  folderName: "Chole",
   age: "",
   bio: "",
   appearance: "",
@@ -2796,6 +2999,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "175": {
@@ -2810,6 +3014,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "176": {
@@ -2824,6 +3029,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "177": {
@@ -2838,6 +3044,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "178": {
@@ -2852,6 +3059,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "179": {
@@ -2866,6 +3074,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "180": {
@@ -2880,6 +3089,7 @@ const girls = {
   from: "Den of Doom",
   mediaSourceType: "Game Show",
   messType: "Gunge",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 	
@@ -2895,6 +3105,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "182": {
@@ -2909,6 +3120,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "183": {
@@ -2923,6 +3135,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "184": {
@@ -2937,6 +3150,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "185": {
@@ -2951,6 +3165,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "186": {
@@ -2965,6 +3180,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "187": {
@@ -2979,6 +3195,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "188": {
@@ -2993,6 +3210,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "189": {
@@ -3007,6 +3225,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "190": {
@@ -3021,6 +3240,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "191": {
@@ -3035,6 +3255,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "192": {
@@ -3049,6 +3270,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "193": {
@@ -3063,6 +3285,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "194": {
@@ -3077,6 +3300,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "195": {
@@ -3091,6 +3315,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "196": {
@@ -3105,6 +3330,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "197": {
@@ -3119,6 +3345,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "198": {
@@ -3133,6 +3360,7 @@ const girls = {
   from: "Figure It Out",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "199": {
@@ -3147,6 +3375,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "200": {
@@ -3161,6 +3390,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "201": {
@@ -3175,6 +3405,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "202": {
@@ -3189,6 +3420,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "203": {
@@ -3203,6 +3435,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "204": {
@@ -3217,6 +3450,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "205": {
@@ -3231,6 +3465,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "206": {
@@ -3245,6 +3480,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "207": {
@@ -3259,6 +3495,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "208": {
@@ -3273,6 +3510,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "209": {
@@ -3287,6 +3525,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "210": {
@@ -3301,6 +3540,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "211": {
@@ -3315,6 +3555,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "212": {
@@ -3329,6 +3570,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "213": {
@@ -3344,6 +3586,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "214": {
@@ -3359,6 +3602,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "215": {
@@ -3374,6 +3618,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "216": {
@@ -3389,6 +3634,7 @@ const girls = {
   from: "4 Downs With Cam Jordan",
   mediaSourceType: "Game Show",
   messType: "Slime",
+  ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
   youtube: ""
 },
 "217": {
@@ -3403,6 +3649,7 @@ const girls = {
     from: "Get Your Own Back",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "218": {
@@ -3417,11 +3664,13 @@ const girls = {
     from: "Get Your Own Back",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "219": {
     id: "219",
-    name: "Lousie",
+    name: "Louise",
+    folderName: "Lousie",
     age: "",
     bio: "",
     appearance: "",
@@ -3431,6 +3680,7 @@ const girls = {
     from: "Get Your Own Back",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "220": {
@@ -3445,6 +3695,7 @@ const girls = {
     from: "Get Your Own Back",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "221": {
@@ -3459,6 +3710,7 @@ const girls = {
     from: "Get Your Own Back",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "222": {
@@ -3473,6 +3725,7 @@ const girls = {
     from: "Get Your Own Back",
     mediaSourceType: "Game Show",
     messType: "Gunge",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 
@@ -3488,6 +3741,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "224": {
@@ -3502,6 +3756,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "225": {
@@ -3516,6 +3771,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "226": {
@@ -3530,6 +3786,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "227": {
@@ -3544,6 +3801,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "228": {
@@ -3558,6 +3816,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "229": {
@@ -3572,6 +3831,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "230": {
@@ -3586,6 +3846,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "231": {
@@ -3600,6 +3861,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "232": {
@@ -3614,6 +3876,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "233": {
@@ -3628,6 +3891,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "234": {
@@ -3642,6 +3906,7 @@ const girls = {
     from: "Hot Mess",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "235": {
@@ -3656,6 +3921,7 @@ const girls = {
     from: "JaJa Show SuperLOL",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "236": {
@@ -3670,6 +3936,7 @@ const girls = {
     from: "JaJa Show SuperLOL",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "237": {
@@ -3684,6 +3951,7 @@ const girls = {
     from: "JaJa Show SuperLOL",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "238": {
@@ -3698,6 +3966,7 @@ const girls = {
     from: "JaJa Show SuperLOL",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "239": {
@@ -3712,6 +3981,7 @@ const girls = {
     from: "JaJa Show SuperLOL",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "240": {
@@ -3726,6 +3996,7 @@ const girls = {
     from: "JaJa Show SuperLOL",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 
@@ -3742,6 +4013,7 @@ const girls = {
     episode: "N/A",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "242": {
@@ -3757,6 +4029,7 @@ const girls = {
     episode: "N/A",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "243": {
@@ -3772,6 +4045,7 @@ const girls = {
     episode: "N/A",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "244": {
@@ -3787,6 +4061,7 @@ const girls = {
     episode: "N/A",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "245": {
@@ -3802,6 +4077,7 @@ const girls = {
     episode: "N/A",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "246": {
@@ -3817,6 +4093,7 @@ const girls = {
     episode: "N/A",
     mediaSourceType: "Online",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "247": {
@@ -3832,6 +4109,7 @@ const girls = {
     episode: "S1E1",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "248": {
@@ -3847,6 +4125,7 @@ const girls = {
     episode: "S1E1",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "249": {
@@ -3862,6 +4141,7 @@ const girls = {
     episode: "S1E4",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "250": {
@@ -3877,6 +4157,7 @@ const girls = {
     episode: "S1E4",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "251": {
@@ -3892,6 +4173,7 @@ const girls = {
     episode: "S1E6",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "252": {
@@ -3907,6 +4189,7 @@ const girls = {
     episode: "S1E6",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "253": {
@@ -3922,6 +4205,7 @@ const girls = {
     episode: "S1E7",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "254": {
@@ -3937,6 +4221,7 @@ const girls = {
     episode: "S1E8",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "255": {
@@ -3952,6 +4237,7 @@ const girls = {
     episode: "S1E8",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "256": {
@@ -3967,6 +4253,7 @@ const girls = {
     episode: "S1E9",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "257": {
@@ -3982,6 +4269,7 @@ const girls = {
     episode: "S1E12",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "258": {
@@ -3997,6 +4285,7 @@ const girls = {
     episode: "S1E10",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "259": {
@@ -4012,6 +4301,7 @@ const girls = {
     episode: "S1E10",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "260": {
@@ -4027,6 +4317,7 @@ const girls = {
     episode: "S2E1",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "261": {
@@ -4042,6 +4333,7 @@ const girls = {
     episode: "S2E1",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "262": {
@@ -4057,6 +4349,7 @@ const girls = {
     episode: "S2E3",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "263": {
@@ -4072,6 +4365,7 @@ const girls = {
     episode: "S2E4",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "264": {
@@ -4087,6 +4381,7 @@ const girls = {
     episode: "S2E4",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "265": {
@@ -4102,6 +4397,7 @@ const girls = {
     episode: "S2E5",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "266": {
@@ -4117,6 +4413,7 @@ const girls = {
     episode: "S2E5",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "267": {
@@ -4132,6 +4429,7 @@ const girls = {
     episode: "S2E6",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "268": {
@@ -4147,6 +4445,7 @@ const girls = {
     episode: "S2E6",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "269": {
@@ -4162,6 +4461,7 @@ const girls = {
     episode: "S2E7",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "270": {
@@ -4177,6 +4477,7 @@ const girls = {
     episode: "S2E7",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "271": {
@@ -4192,6 +4493,7 @@ const girls = {
     episode: "S2E8",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "272": {
@@ -4207,6 +4509,7 @@ const girls = {
     episode: "S2E8",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "273": {
@@ -4222,6 +4525,7 @@ const girls = {
     episode: "S2E9",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "274": {
@@ -4237,6 +4541,7 @@ const girls = {
     episode: "S2E9",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "275": {
@@ -4252,6 +4557,7 @@ const girls = {
     episode: "S2E10",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "276": {
@@ -4267,6 +4573,7 @@ const girls = {
     episode: "S2E10",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "277": {
@@ -4282,6 +4589,7 @@ const girls = {
     episode: "S2E11",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "278": {
@@ -4297,6 +4605,7 @@ const girls = {
     episode: "S2E11",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "279": {
@@ -4312,6 +4621,7 @@ const girls = {
     episode: "S2E12",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "280": {
@@ -4327,6 +4637,7 @@ const girls = {
     episode: "S2E12",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "281": {
@@ -4342,6 +4653,7 @@ const girls = {
     episode: "S2E13",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 },
 "282": {
@@ -4357,6 +4669,7 @@ const girls = {
     episode: "S2E13",
     mediaSourceType: "Game Show",
     messType: "Slime",
+    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
     youtube: ""
 }
 
@@ -4544,7 +4857,7 @@ function getGirlFolderPath(idOrGirl) {
     const segments = [
         folderSafe(girl.mediaSourceType) || GIRL_FALLBACK_SOURCE_FOLDER,
         folderSafe(girl.from) || GIRL_FALLBACK_FROM_FOLDER,
-        folderSafe(`${girl.id} - ${girl.name}`)
+        folderSafe(`${girl.id} - ${girl.folderName || girl.name}`)
     ];
 
     return siteURL(

@@ -162,6 +162,10 @@ function renderProfile(girl) {
 
     });
 
+    /* ---------- ratings (4 icons, each scored out of 5) ---------- */
+
+    renderRatings(page, girl);
+
     /* ---------- YouTube iframe ---------- */
 
     const frame = page.querySelector("[data-video-frame]");
@@ -191,6 +195,81 @@ function renderProfile(girl) {
 
     setupCarousel();
     setupVoteButton();
+
+}
+
+
+/* =========================================================
+   RATINGS
+   Categories come from RATING_CATEGORIES in girls-data.js,
+   scores from girl.ratings. No ratings = section is hidden.
+========================================================= */
+
+function renderRatings(page, girl) {
+
+    const section = page.querySelector("[data-ratings-section]");
+    const grid = page.querySelector("[data-ratings-grid]");
+
+    if (!section || !grid) {
+        return;
+    }
+
+    const ratings = girl.ratings || {};
+
+    const rated = RATING_CATEGORIES.filter(category =>
+        Number.isFinite(Number(ratings[category.key])) &&
+        ratings[category.key] !== ""
+    );
+
+    if (!rated.length) {
+        section.remove();
+        return;
+    }
+
+    rated.forEach(category => {
+
+        const score = Math.min(
+            RATING_MAX,
+            Math.max(0, Number(ratings[category.key]))
+        );
+
+        const card = document.createElement("div");
+        card.className = "rating-card";
+
+        const icon = document.createElement("div");
+        icon.className = "rating-icon";
+        icon.textContent = category.icon;
+        icon.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("div");
+        label.className = "rating-label";
+        label.textContent = category.label;
+
+        const value = document.createElement("div");
+        value.className = "rating-score";
+        value.textContent = String(score);
+
+        const outOf = document.createElement("small");
+        outOf.textContent = ` / ${RATING_MAX}`;
+        value.appendChild(outOf);
+
+        const bar = document.createElement("div");
+        bar.className = "rating-bar";
+        bar.setAttribute("role", "img");
+        bar.setAttribute(
+            "aria-label",
+            `${category.label}: ${score} out of ${RATING_MAX}`
+        );
+
+        const fill = document.createElement("div");
+        fill.className = "rating-bar-fill";
+        fill.style.width = `${(score / RATING_MAX) * 100}%`;
+        bar.appendChild(fill);
+
+        card.append(icon, label, value, bar);
+        grid.appendChild(card);
+
+    });
 
 }
 
