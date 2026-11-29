@@ -375,22 +375,6 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
 
 "010": {
     id: "010",
-    name: "Lisa",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 4,
-    from: "Wait For It",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/ZXGCDefr9qI?si=d1L58IgK4w0BMjF-"
-},
-
-"011": {
-    id: "011",
     name: "Georgia",
     age: "",
     bio: "",
@@ -405,8 +389,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/uCkR3f9hWqI?si=ru0r-bhovqhE87Qj"
 },
 
-"012": {
-    id: "012",
+"011": {
+    id: "011",
     name: "Ellie",
     age: "",
     bio: "",
@@ -421,24 +405,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/KpcyZCY0l3M?si=je1JmOzIC1TYh6SY"
 },
 
-"013": {
-    id: "013",
-    name: "Nina",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 2,
-    from: "Wait For It",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/VWLBGfyvyFs?si=cx7NuJMByRM67dpw"
-},
-
-"014": {
-    id: "014",
+"012": {
+    id: "012",
     name: "Katherine",
     age: "",
     bio: "",
@@ -453,8 +421,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/Qplc2ZZPKYY?si=QbUTuFhwVMi7ZHRf"
 },
 
-"015": {
-    id: "015",
+"013": {
+    id: "013",
     name: "Katie",
     age: "",
     bio: "",
@@ -469,8 +437,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/eWVyC3JTrfA?si=-8fn-ethp5G17Vmc"
 },
 
-"016": {
-    id: "016",
+"014": {
+    id: "014",
     name: "Joanna",
     age: "",
     bio: "",
@@ -485,24 +453,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/c6VBnIUw8I8?si=xryvcvakzKK4uxxw"
 },
 
-"017": {
-    id: "017",
-    name: "Courtney",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 4,
-    from: "Wait For It",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/dI0eIJIvfs4?si=Zsd5ntW44O2NvZxt"
-},
-
-"018": {
-    id: "018",
+"015": {
+    id: "015",
     name: "Cally",
     age: "",
     bio: "",
@@ -517,24 +469,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/KEh8gkDbioY?si=Loa06JhRzp9udEEI"
 },
 
-"019": {
-    id: "019",
-    name: "Chelsea",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 3,
-    from: "Wait For It",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/xocCpo2WsgQ?si=rJo7_EYw4cWwpKxY"
-},
-
-"020": {
-    id: "020",
+"016": {
+    id: "016",
     name: "Emily",
     age: "",
     bio: "",
@@ -549,24 +485,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/6ZOlgX95olg?si=bILQHkMQu6VC6Crm"
 },
 
-"021": {
-    id: "021",
-    name: "Iona",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 4,
-    from: "Wait For It",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/me2URuHKePk?si=eeIRbIHSN6YYVSfO"
-},
-
-"022": {
-    id: "022",
+"017": {
+    id: "017",
     name: "Holly",
     age: "",
     bio: "",
@@ -581,8 +501,8 @@ reaction: "Carolanne initially tried to avoid getting covered in gunge by remain
     youtube: "https://www.youtube.com/embed/vNfVRqUUXUw?si=ukrhvKr_BUqDow8A"
 },
 
-"023": {
-    id: "023",
+"018": {
+    id: "018",
     name: "Ellen",
     age: "",
     bio: "",
