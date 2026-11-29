@@ -193,25 +193,24 @@ const MEDIA_SOURCE_TYPES = [
                       https://www.youtube.com/embed/XXXXXXXXXXX
 ========================================================= */
 
-
 const girls = {
 
-  "001": {
-    id: "001",
-    name: "Amy",
-    age: "",
-    bio: "",
-    appearance: "Amy wears a bright pink, short-sleeved shirt with a smocked or gathered neckline and slightly puffed sleeves with gathered hems. She wears a textured maroon or deep red headband with a woven or braided appearance. Her medium-length blonde hair is pulled back from her face and gathered into a low ponytail at the nape of her neck, with a few loose wisps around her temples and ears.",
-    reaction: "Gunge was horrible and sticky, with huge lumps in it, especially at the bottom. Despite how sticky it looked, Amy would still love to go in it.",
-    status: "Currently Competing",
-    group: 1,
-    from: "Wait For It",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    youtube: "https://www.youtube.com/embed/JSC4bHpfB0U?si=FDyyKfe3YMcbByve"
-  },
+    "001": {
+        id: "001",
+        name: "Amy",
+        age: "",
+        bio: "",
+        appearance: "Amy wears a bright pink, short-sleeved shirt with a smocked or gathered neckline and slightly puffed sleeves with gathered hems. She wears a textured maroon or deep red headband with a woven or braided appearance. Her medium-length blonde hair is pulled back from her face and gathered into a low ponytail at the nape of her neck, with a few loose wisps around her temples and ears.",
+        reaction: "Gunge was horrible and sticky, with huge lumps in it, especially at the bottom. Despite how sticky it looked, Amy would still love to go in it.",
+        status: "Currently Competing",
+        group: 4,
+        from: "Wait For It",
+        mediaSourceType: "Game Show",
+        messType: "Gunge",
+        youtube: "https://www.youtube.com/embed/JSC4bHpfB0U?si=FDyyKfe3YMcbByve"
+    },
 
-  "002": {
+   "002": {
     id: "002",
     name: "Rachel",
     age: "",
@@ -224,9 +223,9 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/fMsRmZAlrY4?si=Vlsohr6t2xM8i3Ch"
-  },
+},
 
-  "003": {
+"003": {
     id: "003",
     name: "Grainne",
     age: "",
@@ -239,9 +238,9 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/iqQBrCpHbXk?si=inn2LQBtXxMVGqBj"
-  },
+},
 
-  "004": {
+"004": {
     id: "004",
     name: "Aoife",
     age: "",
@@ -254,9 +253,9 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/sryGsXPb0KE?si=M7Vu8Fe-gthTZ0iW"
-  },
+},
 
-  "005": {
+"005": {
     id: "005",
     name: "Hannah",
     age: "",
@@ -264,14 +263,14 @@ const girls = {
     appearance: "",
     reaction: "",
     status: "",
-    group: 1,
+    group: 3,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/QVfE42FnZWY?si=xSe_Va1rxcZjVwjL"
-  },
+},
 
-  "006": {
+"006": {
     id: "006",
     name: "Carolanne",
     age: "",
@@ -279,14 +278,14 @@ const girls = {
     appearance: "",
     reaction: "",
     status: "",
-    group: 1,
+    group: 3,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/nIMDUi-m2K4?si=Nbakm7mHzkJg-gYN"
-  },
+},
 
-  "007": {
+"007": {
     id: "007",
     name: "Carrie",
     age: "",
@@ -294,14 +293,14 @@ const girls = {
     appearance: "",
     reaction: "",
     status: "",
-    group: 2,
+    group: 1,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/kKAIEeMqLrQ?si=ZvGdt6X2ZEyR1RHj"
-  },
+},
 
-  "008": {
+"008": {
     id: "008",
     name: "Georgie",
     age: "",
@@ -314,9 +313,9 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/isXSRtTXQ3M?si=JEvreLlZIweYioAs"
-  },
+},
 
-  "009": {
+"009": {
     id: "009",
     name: "Louisa",
     age: "",
@@ -324,15 +323,30 @@ const girls = {
     appearance: "",
     reaction: "",
     status: "",
-    group: 2,
+    group: 4,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/OsfYp148xK4?si=MvhwMzFCMzrCepW_"
-  },
+},
 
-  "010": {
+"010": {
     id: "010",
+    name: "Lisa",
+    age: "",
+    bio: "",
+    appearance: "",
+    reaction: "",
+    status: "",
+    group: 4,
+    from: "Wait For It",
+    mediaSourceType: "Game Show",
+    messType: "Gunge",
+    youtube: "https://www.youtube.com/embed/ZXGCDefr9qI?si=d1L58IgK4w0BMjF-"
+},
+
+"011": {
+    id: "011",
     name: "Georgia",
     age: "",
     bio: "",
@@ -344,26 +358,26 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/uCkR3f9hWqI?si=ru0r-bhovqhE87Qj"
-  },
+},
 
-  "011": {
-    id: "011",
+"012": {
+    id: "012",
     name: "Ellie",
     age: "",
     bio: "",
     appearance: "",
     reaction: "",
     status: "",
-    group: 2,
+    group: 1,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/KpcyZCY0l3M?si=je1JmOzIC1TYh6SY"
-  },
+},
 
-  "012": {
-    id: "012",
-    name: "Katherine",
+"013": {
+    id: "013",
+    name: "Nina",
     age: "",
     bio: "",
     appearance: "",
@@ -373,11 +387,26 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    youtube: "https://www.youtube.com/embed/Qplc2ZZPKYY?si=QbUTuFhwVMi7ZHRf"
-  },
+    youtube: "https://www.youtube.com/embed/VWLBGfyvyFs?si=cx7NuJMByRM67dpw"
+},
 
-  "013": {
-    id: "013",
+"014": {
+    id: "014",
+    name: "Katherine",
+    age: "",
+    bio: "",
+    appearance: "",
+    reaction: "",
+    status: "",
+    group: 1,
+    from: "Wait For It",
+    mediaSourceType: "Game Show",
+    messType: "Gunge",
+    youtube: "https://www.youtube.com/embed/Qplc2ZZPKYY?si=QbUTuFhwVMi7ZHRf"
+},
+
+"015": {
+    id: "015",
     name: "Katie",
     age: "",
     bio: "",
@@ -389,10 +418,10 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/eWVyC3JTrfA?si=-8fn-ethp5G17Vmc"
-  },
+},
 
-  "014": {
-    id: "014",
+"016": {
+    id: "016",
     name: "Joanna",
     age: "",
     bio: "",
@@ -403,11 +432,41 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/c6VBnIUw8I8?si=xryvcvakzKK4uxxw"
-  },
+},
 
-  "015": {
-    id: "015",
+"017": {
+    id: "017",
+    name: "Courtney",
+    age: "",
+    bio: "",
+    appearance: "",
+    reaction: "",
+    status: "",
+    group: 4,
+    from: "Wait For It",
+    mediaSourceType: "Game Show",
+    messType: "Gunge",
+    youtube: "https://www.youtube.com/embed/dI0eIJIvfs4?si=Zsd5ntW44O2NvZxt"
+},
+
+"018": {
+    id: "018",
     name: "Cally",
+    age: "",
+    bio: "",
+    appearance: "",
+    reaction: "",
+    status: "",
+    group: 2,
+    from: "Wait For It",
+    mediaSourceType: "Game Show",
+    messType: "Gunge",
+    youtube: "https://www.youtube.com/embed/KEh8gkDbioY?si=Loa06JhRzp9udEEI"
+},
+
+"019": {
+    id: "019",
+    name: "Chelsea",
     age: "",
     bio: "",
     appearance: "",
@@ -417,11 +476,11 @@ const girls = {
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    youtube: "https://www.youtube.com/embed/KEh8gkDbioY?si=Loa06JhRzp9udEEI"
-  },
+    youtube: "https://www.youtube.com/embed/xocCpo2WsgQ?si=rJo7_EYw4cWwpKxY"
+},
 
-  "016": {
-    id: "016",
+"020": {
+    id: "020",
     name: "Emily",
     age: "",
     bio: "",
@@ -433,307 +492,427 @@ const girls = {
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/6ZOlgX95olg?si=bILQHkMQu6VC6Crm"
-  },
+},
 
-  "017": {
-    id: "017",
+"021": {
+    id: "021",
+    name: "Iona",
+    age: "",
+    bio: "",
+    appearance: "",
+    reaction: "",
+    status: "",
+    group: 4,
+    from: "Wait For It",
+    mediaSourceType: "Game Show",
+    messType: "Gunge",
+    youtube: "https://www.youtube.com/embed/me2URuHKePk?si=eeIRbIHSN6YYVSfO"
+},
+
+"022": {
+    id: "022",
     name: "Holly",
     age: "",
     bio: "",
     appearance: "",
     reaction: "",
     status: "",
-    group: 3,
+    group: 2,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/vNfVRqUUXUw?si=ukrhvKr_BUqDow8A"
-  },
+},
 
-  "018": {
-    id: "018",
+"023": {
+    id: "023",
     name: "Ellen",
     age: "",
     bio: "",
     appearance: "",
     reaction: "",
     status: "",
-    group: 3,
+    group: 2,
     from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
     youtube: "https://www.youtube.com/embed/azx9F7hTthw?si=gQQIx1PcSjQqhuxG"
-  },
+},
 
-	 "019": {
-    id: "019",
-    name: "Carloline",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 1,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/Zhf_whyeZac"
-  },
-
-  "020": {
-    id: "020",
-    name: "Daisy",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 1,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Food",
-    youtube: "https://www.youtube.com/embed/AjktkdpamUg"
-  },
-
-  "021": {
-    id: "021",
-    name: "Chantell",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 1,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/VrwQQ91CI0w"
-  },
-
-  "022": {
-    id: "022",
-    name: "Rebecca",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 1,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/rKVPR0VJIas"
-  },
-
-  "023": {
-    id: "023",
-    name: "Jessica",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 1,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Water",
-    youtube: "https://www.youtube.com/embed/ZKfGwuXLkcc"
-  },
-
-  "024": {
+"024": {
     id: "024",
-    name: "Tabatha",
+    name: "Erin",
     age: "",
     bio: "",
     appearance: "",
     reaction: "",
     status: "",
-    group: 1,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/_E77kfSLzFM"
-  },
-
-  "025": {
-    id: "025",
-    name: "Daisy",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 2,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/zR530PImvL0"
-  },
-
-  "026": {
-    id: "026",
-    name: "Emma",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 2,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Food",
-    youtube: "https://www.youtube.com/embed/FGT8jDJinBM"
-  },
-
-  "027": {
-    id: "027",
-    name: "Jenifer",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 2,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Food",
-    youtube: "https://www.youtube.com/embed/fSw6IF2Vt2U"
-  },
-
-  "028": {
-    id: "028",
-    name: "Pagie",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 2,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Food",
-    youtube: "https://www.youtube.com/embed/2Tp-UB4fcDM"
-  },
-
-  "029": {
-    id: "029",
-    name: "Jade",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 2,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/waRWtKV7ags"
-  },
-
-  "030": {
-    id: "030",
-    name: "Rebbeca",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 2,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/hBnLT8K4wPY"
-  },
-
-  "031": {
-    id: "031",
-    name: "Faye",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 3,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/C5lLhxhAcwM"
-  },
-
-  "032": {
-    id: "032",
-    name: "Regan",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 3,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Food",
-    youtube: "https://www.youtube.com/embed/oAfbwBEq-EY"
-  },
-
-  "033": {
-    id: "033",
-    name: "Sammy",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 3,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/2s9CYALX0kU"
-  },
-
-  "034": {
-    id: "034",
-    name: "Grace C",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 3,
-    from: "Dick and Dom",
+    group: 4,
+    from: "Wait For It",
     mediaSourceType: "Game Show",
     messType: "Gunge",
-    youtube: "https://www.youtube.com/embed/VJS_PFKD2Us"
-  },
+    youtube: "https://www.youtube.com/embed/TbDwL7FbCCI?si=XUZcJzV54HPkGWIh"
+},
 
-  "035": {
-    id: "035",
-    name: "Chelesa",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 3,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Slime",
-    youtube: "https://www.youtube.com/embed/kkbbZtphzRA"
-  },
+	"025": {
+   id: "025",
+   name: "Carloline",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 5,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/Zhf_whyeZac"
+},
 
-  "036": {
-    id: "036",
-    name: "Amy",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 3,
-    from: "Dick and Dom",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    youtube: "https://www.youtube.com/embed/zcdPdeOGNXo"
-  }
+"026": {
+   id: "026",
+   name: "Daisy",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 5,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Food",
+   youtube: "https://www.youtube.com/embed/AjktkdpamUg"
+},
+
+"027": {
+   id: "027",
+   name: "Chantell",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 6,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/VrwQQ91CI0w"
+},
+
+"028": {
+   id: "028",
+   name: "Rebecca",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 8,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/rKVPR0VJIas"
+},
+
+"029": {
+   id: "029",
+   name: "Jessica",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 5,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Water",
+   youtube: "https://www.youtube.com/embed/ZKfGwuXLkcc"
+},
+
+"030": {
+   id: "030",
+   name: "Tabatha",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 8,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/_E77kfSLzFM"
+},
+
+"031": {
+   id: "031",
+   name: "Daisy",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 7,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/zR530PImvL0"
+},
+
+"032": {
+   id: "032",
+   name: "Emma",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 6,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Food",
+   youtube: "https://www.youtube.com/embed/FGT8jDJinBM"
+},
+
+"033": {
+   id: "033",
+   name: "Jenifer",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 8,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Food",
+   youtube: "https://www.youtube.com/embed/fSw6IF2Vt2U"
+},
+
+"034": {
+   id: "034",
+   name: "Pagie",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 8,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Food",
+   youtube: "https://www.youtube.com/embed/2Tp-UB4fcDM"
+},
+
+"035": {
+   id: "035",
+   name: "Jade",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 6,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/waRWtKV7ags"
+},
+
+"036": {
+   id: "036",
+   name: "Maisie",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 5,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Other",
+   youtube: "https://www.youtube.com/embed/Ck-_bQ50dHA"
+},
+
+"037": {
+   id: "037",
+   name: "Rebbeca",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 8,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/hBnLT8K4wPY"
+},
+
+"038": {
+   id: "038",
+   name: "Faye",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 5,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/C5lLhxhAcwM"
+},
+
+"039": {
+   id: "039",
+   name: "Lauren",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 7,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Food",
+   youtube: "https://www.youtube.com/embed/QNgzB0YbK_A"
+},
+
+"040": {
+   id: "040",
+   name: "Amy",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 7,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Food",
+   youtube: "https://www.youtube.com/embed/GRWjuRieS-M"
+},
+
+"041": {
+   id: "041",
+   name: "Regan",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 6,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Food",
+   youtube: "https://www.youtube.com/embed/oAfbwBEq-EY"
+},
+
+"042": {
+   id: "042",
+   name: "Sammy",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 7,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/2s9CYALX0kU"
+},
+
+"043": {
+   id: "043",
+   name: "Grace C",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 7,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Gunge",
+   youtube: "https://www.youtube.com/embed/VJS_PFKD2Us"
+},
+
+"044": {
+   id: "044",
+   name: "Jess",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 8,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Gunge",
+   youtube: "https://www.youtube.com/embed/g2APyuk9zcw"
+},
+
+"045": {
+   id: "045",
+   name: "Chelesa",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 7,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Slime",
+   youtube: "https://www.youtube.com/embed/kkbbZtphzRA"
+},
+
+"046": {
+   id: "046",
+   name: "Amy",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 6,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Gunge",
+   youtube: "https://www.youtube.com/embed/zcdPdeOGNXo"
+},
+
+"047": {
+   id: "047",
+   name: "Lily",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 6,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Water",
+   youtube: "https://www.youtube.com/embed/mfDCU8j66o4"
+},
+
+"048": {
+   id: "048",
+   name: "Abbie",
+   age: "",
+   bio: "",
+   appearance: "",
+   reaction: "",
+   status: "",
+   group: 5,
+   from: "Dick and Dom",
+   mediaSourceType: "Game Show",
+   messType: "Gunge",
+   youtube: "https://www.youtube.com/embed/rsSp2aWyLyo"
+},
 
 	
 "049": {
