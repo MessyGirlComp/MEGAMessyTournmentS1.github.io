@@ -240,9 +240,13 @@ function createGirlCard(girl) {
 
     const image = card.querySelector(".group-girl-image");
 
+    /* thumbnail -> first profile image -> thumbnail.png fallback */
+
     setGirlImage(image, girl.id, "t", function () {
-        setGirlImage(image, girl.id, "a");
-    });
+        setGirlImage(image, girl.id, "a", function () {
+            image.src = getGirlFallbackImage("t");
+        }, false);
+    }, false);
 
     return card;
 

@@ -329,10 +329,15 @@ async function setupCarousel() {
         )
     );
 
+    const anyFound = resolved.some(Boolean);
+
     allImages.forEach((image, i) => {
 
         if (resolved[i]) {
             image.src = resolved[i];
+        } else if (!anyFound && i === 0) {
+            // Nothing found in either folder: keep slide 1 as profile.png
+            image.src = getGirlFallbackImage("a");
         } else {
             image.remove();
             allDots[i].remove();
@@ -342,12 +347,6 @@ async function setupCarousel() {
 
     const images = carousel.querySelectorAll(".carousel-image");
     const dots = carousel.querySelectorAll(".carousel-dot");
-
-    if (images.length === 0) {
-        // No images at all: hide the whole carousel
-        carousel.closest(".carousel").remove();
-        return;
-    }
 
     if (images.length === 1) {
         // Only one image: nothing to flip through

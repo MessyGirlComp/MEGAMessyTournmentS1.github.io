@@ -80,6 +80,17 @@ const GIRL_FALLBACK_SOURCE_FOLDER = "Other";
 const GIRL_FALLBACK_FROM_FOLDER = "Other";
 
 /*
+    Last-resort images (relative to the site root), used when a girl's
+    image can't be found in EITHER folder style:
+      profile.png    -> used for images A, B or C
+      thumbnail.png  -> used for image T
+*/
+
+const GIRL_FALLBACK_FOLDER = "assets/images/fallback/";
+const GIRL_FALLBACK_PROFILE = "profile.png";
+const GIRL_FALLBACK_THUMBNAIL = "thumbnail.png";
+
+/*
     File names inside a girl's folder.
     slot = "A", "B", "C" (profile carousel) or "T" (thumbnail).
 
@@ -4659,7 +4670,7 @@ function getGroupURL(groupNumber) {
     keeps working.
 */
 
-function getGirlFolderPath(idOrGirl) {
+function getGirlFolderPath(idOrGirl, variant) {
 
     const girl = typeof idOrGirl === "object" && idOrGirl !== null
         ? idOrGirl
@@ -4669,10 +4680,21 @@ function getGirlFolderPath(idOrGirl) {
         return "";
     }
 
+    const displayName = girl.folderName || girl.name;
+
+    /*
+        variant "alt" = second-choice girl folder name:
+        <Name> (<ID>)   instead of   <ID> - <Name>
+    */
+
+    const girlFolder = variant === "alt"
+        ? `${displayName} (${girl.id})`
+        : `${girl.id} - ${displayName}`;
+
     const segments = [
         folderSafe(girl.mediaSourceType) || GIRL_FALLBACK_SOURCE_FOLDER,
         folderSafe(girl.from) || GIRL_FALLBACK_FROM_FOLDER,
-        folderSafe(`${girl.id} - ${girl.folderName || girl.name}`)
+        folderSafe(girlFolder)
     ];
 
     return siteURL(
@@ -4681,7 +4703,7 @@ function getGirlFolderPath(idOrGirl) {
 
 }
 
-function getGirlAssetPath(idOrGirl, type) {
+function getGirlAssetPath(idOrGirl, type, variant) {
 
     const girl = typeof idOrGirl === "object" && idOrGirl !== null
         ? idOrGirl
@@ -4706,7 +4728,7 @@ function getGirlAssetPath(idOrGirl, type) {
         return "";
     }
 
-    return getGirlFolderPath(girl) +
+    return getGirlFolderPath(girl, variant) +
         encodeURIComponent(girlImageFileName(girl, slot));
 
 }
@@ -4724,31 +4746,63 @@ function getGirlThumbnail(id) { return getGirlAssetPath(id, "t"); }
    extension until one loads.
 ========================================================= */
 
-/* Every URL to try for one image (the girl's own extension first) */
+/* Fallback image for a type: thumbnail.png for "t", profile.png for a / b / c */
 
-function getGirlAssetCandidates(idOrGirl, type) {
+function getGirlFallbackImage(type) {
 
-    const first = getGirlAssetPath(idOrGirl, type);
+    const isThumb = ["t", "thumbnail", "thumb"]
+        .includes(String(type).toLowerCase());
 
-    if (!first) {
-        return [];
-    }
-
-    const dot = first.lastIndexOf(".");
-    const stem = first.slice(0, dot);
-    const ext = first.slice(dot + 1).toLowerCase();
-
-    return [ext, ...GIRL_IMAGE_EXTENSIONS.filter(e => e !== ext)]
-        .map(e => `${stem}.${e}`);
+    return siteURL(
+        GIRL_FALLBACK_FOLDER +
+        (isThumb ? GIRL_FALLBACK_THUMBNAIL : GIRL_FALLBACK_PROFILE)
+    );
 
 }
 
-/* Put an image on an <img>, trying png / jpg / jpeg in turn.
-   onAllFailed(img) runs if none of them exist. */
+/*
+    Every URL to try for one image, in order:
+      1. "<ID> - <Name>" folder  (png, jpg, jpeg)
+      2. "<Name> (<ID>)" folder  (png, jpg, jpeg)
+      3. the fallback image (only if useFallback is true)
+*/
 
-function setGirlImage(img, idOrGirl, type, onAllFailed) {
+function getGirlAssetCandidates(idOrGirl, type, useFallback = true) {
 
-    const candidates = getGirlAssetCandidates(idOrGirl, type);
+    const urls = [];
+
+    ["main", "alt"].forEach(variant => {
+
+        const first = getGirlAssetPath(idOrGirl, type, variant);
+
+        if (!first) {
+            return;
+        }
+
+        const dot = first.lastIndexOf(".");
+        const stem = first.slice(0, dot);
+        const ext = first.slice(dot + 1).toLowerCase();
+
+        [ext, ...GIRL_IMAGE_EXTENSIONS.filter(e => e !== ext)]
+            .forEach(e => urls.push(`${stem}.${e}`));
+
+    });
+
+    if (urls.length && useFallback) {
+        urls.push(getGirlFallbackImage(type));
+    }
+
+    return urls;
+
+}
+
+/* Put an image on an <img>, trying each candidate in turn.
+   onAllFailed(img) runs if none of them load.
+   Pass useFallback = false to skip the fallback image. */
+
+function setGirlImage(img, idOrGirl, type, onAllFailed, useFallback = true) {
+
+    const candidates = getGirlAssetCandidates(idOrGirl, type, useFallback);
     let index = 0;
 
     if (!candidates.length) {
@@ -4775,11 +4829,12 @@ function setGirlImage(img, idOrGirl, type, onAllFailed) {
 
 }
 
-/* Promise that resolves to the first URL that loads, or "" */
+/* Promise that resolves to the first URL that loads, or "".
+   Does NOT include the fallback unless useFallback is true. */
 
-function resolveGirlImage(idOrGirl, type) {
+function resolveGirlImage(idOrGirl, type, useFallback = false) {
 
-    const candidates = getGirlAssetCandidates(idOrGirl, type);
+    const candidates = getGirlAssetCandidates(idOrGirl, type, useFallback);
 
     return new Promise(resolve => {
 
