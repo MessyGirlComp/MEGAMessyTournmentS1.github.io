@@ -514,22 +514,6 @@ const girls = {
         youtube: "https://www.youtube.com/embed/azx9F7hTthw?si=gQQIx1PcSjQqhuxG"
     },
 
-"024": {
-    id: "024",
-    name: "Erin",
-    age: "",
-    bio: "",
-    appearance: "",
-    reaction: "",
-    status: "",
-    group: 4,
-    from: "Wait For It",
-    mediaSourceType: "Game Show",
-    messType: "Gunge",
-    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-    youtube: "https://www.youtube.com/embed/TbDwL7FbCCI?si=XUZcJzV54HPkGWIh"
-},
-
 	"025": {
    id: "025",
    name: "Caroline",
