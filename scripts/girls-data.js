@@ -514,8 +514,8 @@ const girls = {
         youtube: "https://www.youtube.com/embed/azx9F7hTthw?si=gQQIx1PcSjQqhuxG"
     },
 
-	"025": {
-   id: "025",
+	"019": {
+   id: "019",
    name: "Caroline",
    folderName: "Carloline",
    age: "",
@@ -531,8 +531,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/Zhf_whyeZac"
 },
 
-"026": {
-   id: "026",
+"020": {
+   id: "020",
    name: "Daisy",
    age: "",
    bio: "",
@@ -547,8 +547,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/AjktkdpamUg"
 },
 
-"027": {
-   id: "027",
+"021": {
+   id: "021",
    name: "Chantell",
    age: "",
    bio: "",
@@ -563,8 +563,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/VrwQQ91CI0w"
 },
 
-"028": {
-   id: "028",
+"022": {
+   id: "022",
    name: "Rebecca",
    age: "",
    bio: "",
@@ -579,8 +579,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/rKVPR0VJIas"
 },
 
-"029": {
-   id: "029",
+"023": {
+   id: "023",
    name: "Jessica",
    age: "",
    bio: "",
@@ -595,8 +595,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/ZKfGwuXLkcc"
 },
 
-"030": {
-   id: "030",
+"024": {
+   id: "024",
    name: "Tabatha",
    age: "",
    bio: "",
@@ -611,8 +611,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/_E77kfSLzFM"
 },
 
-"031": {
-   id: "031",
+"025": {
+   id: "025",
    name: "Daisy",
    age: "",
    bio: "",
@@ -627,8 +627,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/zR530PImvL0"
 },
 
-"032": {
-   id: "032",
+"026": {
+   id: "026",
    name: "Emma",
    age: "",
    bio: "",
@@ -643,8 +643,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/FGT8jDJinBM"
 },
 
-"033": {
-   id: "033",
+"027": {
+   id: "027",
    name: "Jenifer",
    age: "",
    bio: "",
@@ -659,8 +659,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/fSw6IF2Vt2U"
 },
 
-"034": {
-   id: "034",
+"028": {
+   id: "028",
    name: "Pagie",
    age: "",
    bio: "",
@@ -675,8 +675,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/2Tp-UB4fcDM"
 },
 
-"035": {
-   id: "035",
+"029": {
+   id: "029",
    name: "Jade",
    age: "",
    bio: "",
@@ -691,24 +691,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/waRWtKV7ags"
 },
 
-"036": {
-   id: "036",
-   name: "Maisie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 5,
-   from: "Dick and Dom",
-   mediaSourceType: "Game Show",
-   messType: "Other",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/Ck-_bQ50dHA"
-},
-
-"037": {
-   id: "037",
+"030": {
+   id: "030",
    name: "Rebbeca",
    age: "",
    bio: "",
@@ -723,8 +707,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/hBnLT8K4wPY"
 },
 
-"038": {
-   id: "038",
+"031": {
+   id: "031",
    name: "Faye",
    age: "",
    bio: "",
@@ -739,40 +723,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/C5lLhxhAcwM"
 },
 
-"039": {
-   id: "039",
-   name: "Lauren",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 7,
-   from: "Dick and Dom",
-   mediaSourceType: "Game Show",
-   messType: "Food",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/QNgzB0YbK_A"
-},
-
-"040": {
-   id: "040",
-   name: "Amy",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 7,
-   from: "Dick and Dom",
-   mediaSourceType: "Game Show",
-   messType: "Food",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/GRWjuRieS-M"
-},
-
-"041": {
-   id: "041",
+"032": {
+   id: "032",
    name: "Regan",
    age: "",
    bio: "",
@@ -787,8 +739,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/oAfbwBEq-EY"
 },
 
-"042": {
-   id: "042",
+"033": {
+   id: "033",
    name: "Sammy",
    age: "",
    bio: "",
@@ -803,8 +755,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/2s9CYALX0kU"
 },
 
-"043": {
-   id: "043",
+"034": {
+   id: "034",
    name: "Grace C",
    age: "",
    bio: "",
@@ -819,24 +771,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/VJS_PFKD2Us"
 },
 
-"044": {
-   id: "044",
-   name: "Jess",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 8,
-   from: "Dick and Dom",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/g2APyuk9zcw"
-},
-
-"045": {
-   id: "045",
+"035": {
+   id: "035",
    name: "Chelesa",
    age: "",
    bio: "",
@@ -851,8 +787,8 @@ const girls = {
    youtube: "https://www.youtube.com/embed/kkbbZtphzRA"
 },
 
-"046": {
-   id: "046",
+"036": {
+   id: "036",
    name: "Amy",
    age: "",
    bio: "",
@@ -865,38 +801,6 @@ const girls = {
    messType: "Gunge",
    ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
    youtube: "https://www.youtube.com/embed/zcdPdeOGNXo"
-},
-
-"047": {
-   id: "047",
-   name: "Lily",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 6,
-   from: "Dick and Dom",
-   mediaSourceType: "Game Show",
-   messType: "Water",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/mfDCU8j66o4"
-},
-
-"048": {
-   id: "048",
-   name: "Abbie",
-   age: "",
-   bio: "",
-   appearance: "",
-   reaction: "",
-   status: "",
-   group: 5,
-   from: "Dick and Dom",
-   mediaSourceType: "Game Show",
-   messType: "Gunge",
-   ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-   youtube: "https://www.youtube.com/embed/rsSp2aWyLyo"
 },
 
 	
