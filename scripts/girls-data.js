@@ -17,10 +17,10 @@
 
    index.html
    assets/images/girls/<Media Source Type>/<From>/<ID> - <Name>/
-       001 A.png   first image   (girl ID + space + A)
-       001 B.png   second image
-       001 C.png   third image
-       001 T.png   thumbnail (cards on list pages)
+       <Name> A.png   first image
+       <Name> B.png   second image
+       <Name> C.png   third image
+       (the thumbnail used on list pages is the A image)
        (png, jpg or jpeg - the site tries all three)
    scripts/girls-data.js
    scripts/site.js
@@ -61,7 +61,7 @@ function siteURL(path) {
 
    assets/images/girls/<Media Source Type>/<From>/<ID> - <Name>/
 
-   e.g.  assets/images/girls/Game Show/Wait For It/001 - Amy/001 A.png
+   e.g.  assets/images/girls/Game Show/Wait For It/001 - Amy/Amy A.png
 
    Paths are built from the site root (see siteURL), so they
    work from every page, however deep the page is.
@@ -94,7 +94,8 @@ const GIRL_FALLBACK_THUMBNAIL = "thumbnail.png";
     File names inside a girl's folder.
     slot = "A", "B", "C" (profile carousel) or "T" (thumbnail).
 
-    Files are named <girl ID> <slot>, e.g. 001 A.png, 001 B.jpg, 001 T.jpeg.
+    Files are named <Name> <slot>, e.g. Amy A.png, Amy B.jpg, Amy C.jpeg.
+    The thumbnail (slot T) has no file of its own: it uses the A image.
 
     The extension can be png, jpg or jpeg. The site tries png first
     (or imageExt if a girl has one) and then the other extensions
@@ -105,7 +106,15 @@ const GIRL_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg"];
 
 function girlImageFileName(girl, slot) {
 
-    return `${girl.id} ${slot}.${girl.imageExt || "png"}`;
+    /* Same name as the girl's folder (folderName if she has one) */
+
+    const displayName = folderSafe(girl.folderName || girl.name);
+
+    /* Thumbnail = the A image */
+
+    const letter = slot === "T" ? "A" : slot;
+
+    return `${displayName} ${letter}.${girl.imageExt || "png"}`;
 
 }
 
@@ -214,7 +223,7 @@ const RATING_CATEGORIES = [
    ---------------------------------------------------------
    Fields:
 
-   id               "001"  (3 digits, matches image names)
+   id               "001"  (3 digits, matches the image folder name)
    name             display name
    age              text
    bio              text
@@ -227,7 +236,7 @@ const RATING_CATEGORIES = [
    from             title of the source (show / video / etc.)
    mediaSourceType  one of MEDIA_SOURCE_TYPES
    messType         one of MESS_TYPES
-   folderName       (optional) name used in the image folder if it differs from name
+   folderName       (optional) name used in the image folder AND image file names if it differs from name
    ratings          (optional) scores out of 5, keyed by RATING_CATEGORIES
    imageExt         (optional) image extension if not png, e.g. "jpeg"
    youtube          YouTube EMBED link, used directly as the
