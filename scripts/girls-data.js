@@ -16,11 +16,12 @@
    Folder layout this expects:
 
    index.html
-   assets/images/girls/<Media Source Type>/<From>/<ID> - <Name>/
-       <Name> A.png   first image
+   assets/images/girls/<Media Source Type>/<From>/<Show Number> - <Name>/
+       (Show Number = her number within her own show: 001, 002 ... 014)
+       <Name> A.png   first image   (girl name + space + A)
        <Name> B.png   second image
        <Name> C.png   third image
-       (the thumbnail used on list pages is the A image)
+       <Name> T.png   thumbnail (cards on list pages)
        (png, jpg or jpeg - the site tries all three)
    scripts/girls-data.js
    scripts/site.js
@@ -94,8 +95,10 @@ const GIRL_FALLBACK_THUMBNAIL = "thumbnail.png";
     File names inside a girl's folder.
     slot = "A", "B", "C" (profile carousel) or "T" (thumbnail).
 
-    Files are named <Name> <slot>, e.g. Amy A.png, Amy B.jpg, Amy C.jpeg.
-    The thumbnail (slot T) has no file of its own: it uses the A image.
+    Files are named <girl name> <slot>, e.g. Amy A.png, Amy B.jpg, Amy T.jpeg.
+    The name is the same one used in the folder name (folderName if the
+    girl has one, otherwise name), with characters that are not allowed
+    in file names removed.
 
     The extension can be png, jpg or jpeg. The site tries png first
     (or imageExt if a girl has one) and then the other extensions
@@ -106,15 +109,9 @@ const GIRL_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg"];
 
 function girlImageFileName(girl, slot) {
 
-    /* Same name as the girl's folder (folderName if she has one) */
-
     const displayName = folderSafe(girl.folderName || girl.name);
 
-    /* Thumbnail = the A image */
-
-    const letter = slot === "T" ? "A" : slot;
-
-    return `${displayName} ${letter}.${girl.imageExt || "png"}`;
+    return `${displayName} ${slot}.${girl.imageExt || "png"}`;
 
 }
 
@@ -223,7 +220,7 @@ const RATING_CATEGORIES = [
    ---------------------------------------------------------
    Fields:
 
-   id               "001"  (3 digits, matches the image folder name)
+   id               "001"  (3 digits, matches image names)
    name             display name
    age              text
    bio              text
@@ -236,8 +233,11 @@ const RATING_CATEGORIES = [
    from             title of the source (show / video / etc.)
    mediaSourceType  one of MEDIA_SOURCE_TYPES
    messType         one of MESS_TYPES
-   folderName       (optional) name used in the image folder AND image file names if it differs from name
+   folderName       (optional) name used in the image folder if it differs from name
    ratings          (optional) scores out of 5, keyed by RATING_CATEGORIES
+   showNumber       (optional) override for the number in her image
+                    folder name (normally counted automatically
+                    within her show, in ID order)
    imageExt         (optional) image extension if not png, e.g. "jpeg"
    youtube          YouTube EMBED link, used directly as the
                     iframe src:
@@ -23363,12 +23363,63 @@ function getGroupURL(groupNumber) {
 /*
     Folder for one girl:
 
-    assets/images/girls/<Media Source Type>/<From>/<ID> - <Name>/
+    assets/images/girls/<Media Source Type>/<From>/<Show Number> - <Name>/
+
+    (<Show Number> = her position within her own show, see
+    getGirlFolderNumber below.)
 
     Accepts a girl object OR a girl ID, so every existing call
     (getGirlAssetPath(girl.id, "a"), getGirlThumbnail(girl.id)...)
     keeps working.
 */
+
+/*
+    The number in a girl's folder name is her position within her OWN
+    show (same Media Source Type + From), counting up in girl-ID order:
+    the 1st girl from a show is 001, the 14th is 014, and so on.
+    It is NOT her global girl ID.
+
+    To force a different number for one girl, give her a
+    showNumber field (e.g. showNumber: 14) in the database.
+*/
+
+let girlFolderNumbers = null;
+
+function getGirlFolderNumber(girl) {
+
+    if (girl.showNumber !== undefined && String(girl.showNumber).trim() !== "") {
+        return String(girl.showNumber).padStart(3, "0");
+    }
+
+    if (!girlFolderNumbers) {
+
+        girlFolderNumbers = new Map();
+
+        const counts = new Map();
+
+        getAllGirls().forEach(entry => {
+
+            const show = [
+                folderSafe(entry.mediaSourceType) || GIRL_FALLBACK_SOURCE_FOLDER,
+                folderSafe(entry.from) || GIRL_FALLBACK_FROM_FOLDER
+            ].join("/");
+
+            const next = (counts.get(show) || 0) + 1;
+
+            counts.set(show, next);
+
+            girlFolderNumbers.set(
+                entry.id,
+                String(next).padStart(3, "0")
+            );
+
+        });
+
+    }
+
+    return girlFolderNumbers.get(girl.id) || girl.id;
+
+}
 
 function getGirlFolderPath(idOrGirl, variant) {
 
@@ -23387,9 +23438,11 @@ function getGirlFolderPath(idOrGirl, variant) {
         <Name> (<ID>)   instead of   <ID> - <Name>
     */
 
+    const number = getGirlFolderNumber(girl);
+
     const girlFolder = variant === "alt"
-        ? `${displayName} (${girl.id})`
-        : `${girl.id} - ${displayName}`;
+        ? `${displayName} (${number})`
+        : `${number} - ${displayName}`;
 
     const segments = [
         folderSafe(girl.mediaSourceType) || GIRL_FALLBACK_SOURCE_FOLDER,
