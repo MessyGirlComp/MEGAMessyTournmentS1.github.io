@@ -10443,7 +10443,7 @@ const girls = {
     id: "638",
     name: "Mia",
     age: "",
-    bio: "How many members are in KATSEYE? Loser gets GUNGED! #messy #bluey #basketball #quiz #kids #manon",
+    bio: "",
     appearance: "Mia wears a colourful short-sleeved T-shirt paired with pinkish gym-style workout shorts. Her long red hair is styled into a braided ponytail.",
     reaction: "Mia appeared reasonably brave when taking part in the challenge. She seemed willing to participate, although her reaction to the gunge was fairly subdued. She received a moderate reaction score, with relatively little effort to get messy.",
     status: "Currently Competing",
