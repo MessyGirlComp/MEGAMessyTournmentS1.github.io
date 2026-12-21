@@ -24,27 +24,59 @@
 
     document.title = `${girl.name} | MEGA Messy Tournament`;
 
-    const groupText = girl.group ? `Qualifying Group ${girl.group}` : "Group to be announced";
+    /* ---------- text: anything with no data is hidden ---------- */
 
-    fill("name", girl.name);
-    fill("id", girl.id);
-    fill("qualifyingGroup", groupText);
-    fill("group", groupText);
-    fill("age", girl.age || "Unknown");
-    fill("bio", girl.bio || (girl.appearance ? "" : "Coming soon."));
-    fill("appearance", girl.appearance || "");
-    fill("reactionLabel", `Reaction to Being ${getMessVerb(girl)}`);
-    fill("reaction", girl.reaction || "Coming soon.");
-    fill("messType", girl.messType || "Other");
-    fill("mediaSource", [girl.from, girl.mediaSourceType].filter(Boolean).join(" · "));
-    fill("status", getGirlStatus(girl) || "Currently Competing");
-    fill("videoHeading", `Watch ${girl.name} Getting ${getMessVerb(girl)}`);
+    const hide = el => { if (el) { el.style.display = "none"; } };
+    const clean = value => String(value ?? "").trim();
+
+    const groupText = girl.group ? `Qualifying Group ${girl.group}` : "";
+    const reaction = clean(girl.reaction);
+    const verb = girl.messType ? getMessVerb(girl) : "Messed";
+
+    const fields = {
+        name: girl.name,
+        id: girl.id,
+        qualifyingGroup: groupText,
+        group: groupText,
+        age: girl.age,
+        bio: girl.bio,
+        appearance: girl.appearance,
+        reactionLabel: reaction ? `Reaction to Being ${verb}` : "",
+        reaction: reaction,
+        messType: girl.messType,
+        mediaSource: [girl.from, girl.mediaSourceType].filter(Boolean).join(" · "),
+        status: getGirlStatus(girl),
+        videoHeading: `Watch ${girl.name} Getting ${verb}`
+    };
+
+    Object.entries(fields).forEach(([field, value]) => fill(field, clean(value)));
+
+    /* Hide each empty field. Its wrapper (and so its label) is hidden
+       too when nothing else in that wrapper has any content. */
+
+    all("[data-field]").forEach(el => {
+        if (el.textContent.trim()) { return; }
+        hide(el);
+
+        const box = el.closest("[data-row]") || el.parentElement;
+        if (!box || box === content) { return; }
+
+        const inUse = box.querySelector("img, iframe, button, a") ||
+            [...box.querySelectorAll("[data-field]")].some(f => f.textContent.trim());
+
+        if (!inUse) { hide(box); }
+    });
 
     const groupLink = one("[data-group-link]");
-    if (girl.group) { groupLink.href = getGroupURL(girl.group); }
+    if (girl.group) {
+        if (groupLink) { groupLink.href = getGroupURL(girl.group); }
+    } else {
+        hide(groupLink);
+    }
 
     const vote = one("#voteButton");
     vote.disabled = !girl.group || getStatusKey(girl) === "eliminated";
+    if (!girl.group) { hide(vote); }
     vote.addEventListener("click", () => {
         const progress = getTournamentStatus(girl);
         const stage = progress && progress.stage;
@@ -57,11 +89,6 @@
     const dots = [...all(".carousel-dot")];
     let current = 0;
 
-    images.forEach((img, i) => {
-        img.alt = `${girl.name} image ${i + 1}`;
-        setGirlImage(img, girl, "abc"[i]);
-    });
-
     function show(index) {
         current = (index + images.length) % images.length;
         images.forEach((img, i) => img.classList.toggle("active", i === current));
@@ -72,12 +99,30 @@
     one(".carousel-arrow.next").addEventListener("click", () => show(current + 1));
     dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
 
+    images.forEach((img, i) => {
+        img.alt = `${girl.name} image ${i + 1}`;
+
+        if (i < 2) {
+            setGirlImage(img, girl, "abc"[i]);
+            return;
+        }
+
+        /* image C: no fallback picture, remove the slide if it's missing */
+        setGirlImage(img, girl, "c", () => {
+            const index = images.indexOf(img);
+            images.splice(index, 1);
+            img.remove();
+            dots.splice(index, 1).forEach(dot => dot.remove());
+            show(current >= images.length ? 0 : current);
+        }, false);
+    });
+
     /* ---------- ratings ---------- */
 
     const rated = RATING_CATEGORIES.filter(c => girl.ratings && Number(girl.ratings[c.key]) > 0);
 
     if (!rated.length) {
-        one("[data-ratings-section]").hidden = true;
+        hide(one("[data-ratings-section]"));
     } else {
         one("[data-ratings-grid]").innerHTML = rated.map(c => {
             const score = Math.min(RATING_MAX, Number(girl.ratings[c.key]));
@@ -103,8 +148,14 @@
         one("[data-video-frame]").src = girl.youtube;
         placeholder.hidden = true;
     } else {
-        wrapper.hidden = true;
-        setGirlImage(one("[data-video-thumb]"), girl, "t");
+        /* no video: hide the whole video area, with no thumbnail */
+        const section = wrapper.closest("[data-video-section], section");
+
+        if (section && !section.querySelector('[data-field="name"]')) {
+            hide(section);
+        } else {
+            [wrapper, placeholder, ...all('[data-field="videoHeading"]')].forEach(hide);
+        }
     }
 
 })();
