@@ -73,6 +73,15 @@ const GIRL_FALLBACK_THUMBNAIL = "thumbnail.png";
 
 const GIRL_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg"];
 
+/* Shown in brackets / matchups when a girl is missing (her slot is empty).
+   Lives in GIRL_FALLBACK_FOLDER. NOTE: Windows can't save a file called
+   "?.png" - if you can't create it, change this one line to another
+   file name (e.g. "question.png"). If the file is missing, the normal
+   fallback image is used instead. */
+
+const GIRL_TBA_IMAGE = "?.png";
+const GIRL_TBA_NAME = "TBA";
+
 /* slot = "A", "B", "C" (profile carousel) or "T" (thumbnail) */
 
 function girlImageFileName(girl, slot) {
@@ -16138,6 +16147,10 @@ const girls = {
 
 function getGirl(id) {
 
+    if (id === null || id === undefined || id === "") {
+        return null;
+    }
+
     const girlID = String(id).padStart(3, "0");
 
     return girls[girlID] || null;
@@ -16322,7 +16335,7 @@ function getGirlAssetPath(idOrGirl, type) {
         : getGirl(idOrGirl);
 
     if (!girl) {
-        console.warn(`Unknown girl "${idOrGirl}"`);
+        if (idOrGirl) { console.warn(`Unknown girl "${idOrGirl}"`); }
         return "";
     }
 
@@ -16377,10 +16390,28 @@ function getGirlFallbackImage(type) {
 
 /* Every URL to try for one image: png / jpg / jpeg, then the fallback */
 
+/* Image shown in place of a missing girl (see GIRL_TBA_IMAGE) */
+
+function getGirlTbaImage() {
+
+    return siteURL(GIRL_FALLBACK_FOLDER + encodeURIComponent(GIRL_TBA_IMAGE));
+
+}
+
 function getGirlAssetCandidates(idOrGirl, type, useFallback = true) {
 
     const urls = [];
-    const first = getGirlAssetPath(idOrGirl, type);
+    const girl = typeof idOrGirl === "object" && idOrGirl !== null
+        ? idOrGirl
+        : getGirl(idOrGirl);
+
+    /* a missing girl gets the TBA image */
+
+    if (!girl) {
+        urls.push(getGirlTbaImage());
+    }
+
+    const first = girl ? getGirlAssetPath(girl, type) : "";
 
     if (first) {
 

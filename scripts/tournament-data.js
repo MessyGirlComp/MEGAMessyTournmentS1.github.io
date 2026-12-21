@@ -35,13 +35,20 @@ const season = {
     open: typeof VOTING_OPEN !== "undefined" ? VOTING_OPEN : []
 };
 
-/* Put each girl in her group */
+/* Put each girl in her group.
+   Her group + number come from girls-data.js. GROUP_ASSIGNMENTS in
+   season-data.js (written by admin.html) only OVERRIDES them:
+   "girlID": [group, number]   ([0, 0] = take her out of her group) */
 
 function applyGroupAssignments() {
     getAllGirls().forEach(girl => {
+        if (girl.baseGroup === undefined) {
+            girl.baseGroup = Number(girl.group) || 0;
+            girl.baseGroupNo = Number(girl.groupNo) || 0;
+        }
         const entry = season.assignments[girl.id];
-        girl.group = entry ? entry[0] : 0;
-        girl.groupNo = entry ? entry[1] : 0;
+        girl.group = entry ? entry[0] : girl.baseGroup;
+        girl.groupNo = entry ? entry[1] : girl.baseGroupNo;
     });
 }
 
@@ -72,7 +79,9 @@ function roundName(n) {
     if (n === 2) { return "Grand Final"; }
     if (n === 4) { return "Semi-finals"; }
     if (n === 8) { return "Quarter-finals"; }
-    return `Round of ${n}`;
+    let size = 1;
+    while (size < n) { size *= 2; }   /* 120 girls = "Round of 128" */
+    return `Round of ${size}`;
 }
 
 /* One round. First round: byes go to the top of the draw.

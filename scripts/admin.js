@@ -9,7 +9,7 @@ let votes = {};          /* matchKey -> { girlID: count } */
 let chosen = {};         /* matchKey -> girlID */
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const nameOf = id => getGirl(id) ? getGirl(id).name : id;
+const nameOf = id => getGirl(id) ? getGirl(id).name : GIRL_TBA_NAME;
 
 season.picks = Object.assign({ 1: [], 2: [], 3: [], 4: [] }, season.picks);
 
@@ -69,11 +69,12 @@ function filtered() {
 
 /* next free number in a group, so existing image folders never move */
 function addToGroup(ids, group) {
-    let top = Math.max(0, ...Object.values(season.assignments).filter(a => a[0] === group).map(a => a[1]));
+    let top = group ? getGirlsByGroup(group).reduce((n, g) => Math.max(n, Number(g.groupNo) || 0), 0) : 0;
     ids.forEach(id => {
-        if (season.assignments[id] && season.assignments[id][0] === group) { return; }
-        if (group) { season.assignments[id] = [group, ++top]; }
-        else { delete season.assignments[id]; }
+        const girl = getGirl(id);
+        if (!girl || girl.group === group) { return; }
+        /* [0, 0] = removed from her group (overrides the number in girls-data.js) */
+        season.assignments[id] = group ? [group, ++top] : [0, 0];
     });
 }
 

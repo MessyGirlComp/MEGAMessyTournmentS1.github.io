@@ -11,9 +11,15 @@ function esc(value) {
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/* A missing girl shows as "TBA" with the ?.png fallback image */
+
+function hasGirl(id) {
+    return Boolean(getGirl(id));
+}
+
 function girlName(id) {
     const girl = getGirl(id);
-    return girl ? girl.name : `Girl ${id}`;
+    return girl ? girl.name : GIRL_TBA_NAME;
 }
 
 function loadGirlImages(root) {
@@ -26,7 +32,7 @@ function loadGirlImages(root) {
 }
 
 function entryHTML(id, state, tag) {
-    return `<span class="fb-ent ${state}">
+    return `<span class="fb-ent ${state}${hasGirl(id) ? "" : " tba"}">
         <img data-girl="${esc(id)}" alt="" loading="lazy">
         <span class="fb-name">${esc(girlName(id))}</span>
         <span class="fb-tag">${tag}</span>
@@ -86,10 +92,10 @@ function mountBracket(root, bracket, options = {}) {
 
     const results = bracket.complete
         ? `<div class="fb-cards">${bracket.survivors.map(id => `
-              <a class="fb-card" href="${esc(getGirlProfileURL(id))}">
+              <${hasGirl(id) ? "a" : "div"} class="fb-card" ${hasGirl(id) ? `href="${esc(getGirlProfileURL(id))}"` : ""}>
                   <img data-girl="${esc(id)}" data-slot="a" alt="${esc(girlName(id))}" loading="lazy">
                   <b>${esc(girlName(id))}</b>
-              </a>`).join("")}</div>`
+              </${hasGirl(id) ? "a" : "div"}>`).join("")}</div>`
         : `<div class="fb-empty">Results appear here when this bracket is finished.</div>`;
 
     root.innerHTML = `
@@ -168,6 +174,7 @@ function openMatchups(round, startIndex, canVote, onClose) {
     function choose(id) {
         const match = round.matches[index];
         if (busy || !canVote || getMyPicks()[match.key]) { return; }
+        if (!hasGirl(id) || !hasGirl(match.a) || !hasGirl(match.b)) { return; }
         selected = id;
         draw();
     }
@@ -211,18 +218,20 @@ function openMatchups(round, startIndex, canVote, onClose) {
         const match = round.matches[index];
         const mine = getMyPicks()[match.key];
         const voted = round.matches.filter(m => getMyPicks()[m.key]).length;
+        const waiting = !hasGirl(match.a) || !hasGirl(match.b);
+        const note = message || (waiting ? "This matchup is waiting for a girl (TBA)." : "");
 
         const choice = (id, letter) => `
             <div class="fb-choice">
                 <button type="button" class="fb-pick ${selected === id || mine === id ? "sel" : ""}" data-pick="${esc(id)}"
-                    aria-label="Choose ${esc(girlName(id))}" ${canVote && !mine && !busy ? "" : "disabled"}>
+                    aria-label="Choose ${esc(girlName(id))}" ${canVote && !mine && !busy && !waiting ? "" : "disabled"}>
                     <img data-girl="${esc(id)}" data-slot="a" alt="${esc(girlName(id))}">
                 </button>
                 <b>${letter}: ${esc(girlName(id))}</b>
                 <span class="fb-tag">${match.winner ? (match.winner === id ? "Winner" : "Out") : mine === id ? "Your vote" : ""}</span>
                 <span class="fb-links">
                     <button type="button" data-zoom="${esc(id)}">Enlarge</button>
-                    <a href="${esc(getGirlProfileURL(id))}" target="_blank" rel="noopener">Profile</a>
+                    ${hasGirl(id) ? `<a href="${esc(getGirlProfileURL(id))}" target="_blank" rel="noopener">Profile</a>` : ""}
                 </span>
             </div>`;
 
@@ -235,7 +244,7 @@ function openMatchups(round, startIndex, canVote, onClose) {
                 </div>
                 <div class="fb-body">${choice(match.a, "A")}<div class="fb-vs">VS</div>${choice(match.b, "B")}</div>
                 <div class="fb-foot">
-                    <div class="fb-message" role="status">${esc(message)}</div>
+                    <div class="fb-message" role="status">${esc(note)}</div>
                     <div class="fb-nav">
                         <button type="button" class="fb-btn" data-prev ${index === 0 ? "disabled" : ""}>← Previous</button>
                         <button type="button" class="fb-btn primary" data-submit ${selected && !busy ? "" : "disabled"}>Confirm vote (Space)</button>
