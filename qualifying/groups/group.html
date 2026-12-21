@@ -18,7 +18,11 @@
 <link rel="stylesheet" href="../../styles/page.css">
 <link rel="stylesheet" href="../../styles/group.css">
 
-<link rel="stylesheet" href="../../styles/tournament.css">
+<link rel="stylesheet" href="../../styles/bracket.css">
+
+<style>
+.group-nav-row { display:flex; justify-content:space-between; gap:15px; margin-top:40px; }
+</style>
 
     <script src="../../scripts/maintenance.js"></script>
 
@@ -52,29 +56,14 @@
 
             <div class="status-box">
                 <span class="status-number" id="wildcardCount">0</span>
-                <span class="status-label">Wildcard</span>
+                <span class="status-label">Wildcard Picks</span>
             </div>
 
         </div>
 
-        <div class="group-girls-grid" id="girlsGrid"></div>
+        <div id="groupBracket"></div>
 
-        <div class="profile-error" id="errorMessage" hidden>
-            <h2 id="errorTitle">Group Not Found</h2>
-            <p>We couldn't find the requested qualifying group.</p>
-            <a class="button" id="errorLink">View Group Stages</a>
-        </div>
-
-        <!-- Vote area with previous / next group buttons on each side -->
-        <div class="vote-row" id="voteRow">
-
-            <a class="group-nav-button prev" id="prevGroup" href="#" hidden></a>
-
-            <div class="vote-section" id="voteArea"></div>
-
-            <a class="group-nav-button next" id="nextGroup" href="#" hidden></a>
-
-        </div>
+        <div class="group-nav-row" id="groupNav"></div>
 
     </div>
 
@@ -84,10 +73,12 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../../scripts/girls-data.js"></script>
+<script src="../../scripts/season-data.js"></script>
 <script src="../../scripts/tournament-data.js"></script>
 <script src="../../scripts/site.js"></script>
 <script src="../../scripts/supabase-config.js"></script>
 <script src="../../scripts/votes.js"></script>
+<script src="../../scripts/bracket-view.js"></script>
 <script src="../../scripts/group.js"></script>
 
 </body>

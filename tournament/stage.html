@@ -1,55 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Tournament Stage | MEGA Messy Tournament</title>
-
+<title>Tournament | MEGA Messy Tournament</title>
 <link rel="icon" type="image/png" href="../assets/favicon/favicon-96x96.png" sizes="96x96" />
 <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg" />
 <link rel="shortcut icon" href="../assets/favicon/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png" />
-<meta name="apple-mobile-web-app-title" content="M.M.Cup" />
 <link rel="manifest" href="../assets/favicon/site.webmanifest" />
-
-<link rel="stylesheet" href="../styles/site.css">
 <link rel="stylesheet" href="../styles/page.css">
-<link rel="stylesheet" href="../styles/tournament.css">
-
+<link rel="stylesheet" href="../styles/group.css">
+<link rel="stylesheet" href="../styles/bracket.css">
+<style>
+.tm-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+.tm-stat { background:white; border-radius:14px; padding:18px; text-align:center; box-shadow:0 5px 20px rgba(0,0,0,.06); }
+.tm-stat-number { display:block; font-size:28px; font-weight:900; }
+.tm-stat-label { font-size:12px; text-transform:uppercase; opacity:.6; }
+.tm-heading { margin:40px 0 18px; text-align:center; }
+.tm-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:40px; }
+</style>
 <script src="../scripts/maintenance.js"></script>
-
 </head>
-
 <body data-tournament-page="stage">
-
 <div id="siteHeader"></div>
-
 <main>
-
     <div class="page-container">
-
         <div class="page-heading">
-            <span class="stage-label" id="tmPhase">Tournament</span>
-            <h1 id="tmTitle">Tournament Stage</h1>
+            <span class="stage-label" id="tmPhase">Season 1</span>
+            <h1 id="tmTitle">Tournament</h1>
             <p id="tmSubtitle"></p>
         </div>
-
-        <div class="tm-page" id="tournamentContent"></div>
-
+        <div id="tournamentContent"></div>
+        <div class="tm-nav" id="tmNav"></div>
     </div>
-
 </main>
-
 <div id="siteFooter"></div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../scripts/girls-data.js"></script>
+<script src="../scripts/season-data.js"></script>
 <script src="../scripts/tournament-data.js"></script>
 <script src="../scripts/site.js"></script>
+<script src="../scripts/supabase-config.js"></script>
+<script src="../scripts/votes.js"></script>
+<script src="../scripts/bracket-view.js"></script>
 <script src="../scripts/tournament.js"></script>
-
 </body>
-
 </html>

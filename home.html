@@ -237,7 +237,7 @@
                 <a href="qualifying/groups/index.html" class="group-tile explore-tile">
                     <span class="icon">🎯</span>
                     <strong>Qualifying Stage</strong>
-                    <span>Group pages and voting</span>
+                    <span>4 group brackets and voting</span>
                 </a>
 
                 <a href="tournament/index.html" class="group-tile explore-tile">
@@ -253,7 +253,7 @@
 
                 <div class="section-heading">
                     <h2>Season 1 at a Glance</h2>
-                    <p>Group stage, wildcard, then a 512-contestant knockout to crown the MEGA Messy Champion.</p>
+                    <p>Four 1v1 group brackets, a wildcard round, then a 120-girl knockout to crown the MEGA Messy Champion.</p>
                 </div>
 
                 <div class="tm-stats" id="formatStats"></div>
@@ -270,6 +270,7 @@
 
     <!-- Load order: girls-data.js, site.js, then this page's script -->
     <script src="scripts/girls-data.js"></script>
+<script src="scripts/season-data.js"></script>
 <script src="scripts/tournament-data.js"></script>
     <script src="scripts/site.js"></script>
 
@@ -286,16 +287,14 @@
 
             const allGirls = getAllGirls();
 
-            const groups = new Set(
-                allGirls.map(girl => girl.group).filter(Boolean)
-            );
+            const groups = typeof TOURNAMENT !== "undefined" ? TOURNAMENT.groups : 4;
 
             const sources = new Set(
                 allGirls.map(girl => girl.from).filter(Boolean)
             );
 
             document.getElementById("statGirls").textContent = allGirls.length;
-            document.getElementById("statGroups").textContent = groups.size;
+            document.getElementById("statGroups").textContent = groups;
             document.getElementById("statShows").textContent = sources.size;
 
         })();
@@ -315,11 +314,11 @@
 
             const boxes = [
                 [TOURNAMENT.contestants, "Contestants"],
-                [TOURNAMENT.groups, "Groups of 6"],
-                [TOURNAMENT.automaticQualifiers, "Auto Qualifiers"],
+                [TOURNAMENT.groups, "Groups"],
+                [TOURNAMENT.automaticQualifiers, "Direct Qualifiers"],
                 [TOURNAMENT.wildcardEntrants, "Wildcard Entrants"],
-                [TOURNAMENT.wildcardQualifiers, "Wildcard Qualifiers"],
-                [TOURNAMENT.mainBracket, "In the Round of 512"]
+                [TOURNAMENT.wildcardQualifiers, "Wildcard Winners"],
+                [TOURNAMENT.mainBracket, "In the Tournament"]
             ];
 
             target.innerHTML = boxes.map(box => `

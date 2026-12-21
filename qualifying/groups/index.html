@@ -34,7 +34,7 @@
         <div class="page-heading">
             <span class="stage-label">Qualifying Stage</span>
             <h1>Group Stages</h1>
-            <p>Pick a group to see its contestants.</p>
+            <p>Four 1v1 brackets. Pick a group and vote.</p>
         </div>
 
         <!-- Only groups that have girls in girls-data.js are listed -->
@@ -47,6 +47,7 @@
 <div id="siteFooter"></div>
 
 <script src="../../scripts/girls-data.js"></script>
+<script src="../../scripts/season-data.js"></script>
 <script src="../../scripts/tournament-data.js"></script>
 <script src="../../scripts/site.js"></script>
 
@@ -54,20 +55,17 @@
 
     const groupList = document.getElementById("groupList");
 
-    const groupNumbers = [
-        ...new Set(getAllGirls().map(girl => girl.group).filter(Boolean))
-    ].sort((a, b) => a - b);
-
-    if (groupNumbers.length === 0) {
-
-        groupList.innerHTML =
-            '<div class="no-results">No groups have been set up yet.</div>';
-
-    }
-
-    groupNumbers.forEach(number => {
+    for (let number = 1; number <= TOURNAMENT.groups; number++) {
 
         const count = getGirlsByGroup(number).length;
+        const bracket = getSeason().groups[number];
+        const current = bracket.rounds[bracket.rounds.length - 1];
+
+        const state = bracket.complete
+            ? "Finished"
+            : current
+                ? current.name + (current.open ? " · voting open" : "")
+                : "Not drawn yet";
 
         const tile = document.createElement("a");
 
@@ -76,12 +74,12 @@
 
         tile.innerHTML = `
             <strong>Group ${number}</strong>
-            <span>${count} ${count === 1 ? "girl" : "girls"}</span>
+            <span>${count} ${count === 1 ? "girl" : "girls"}<br>${state}</span>
         `;
 
         groupList.appendChild(tile);
 
-    });
+    }
 
 </script>
 

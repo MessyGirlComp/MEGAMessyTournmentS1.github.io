@@ -56,6 +56,16 @@
                     <option value="eliminated">Eliminated Girls</option>
                 </select>
  
+                <label for="groupFilter" class="filter-label">Group</label>
+
+                <select id="groupFilter" class="filter-select">
+                    <option value="all" selected>All Groups</option>
+                    <option value="1">Group 1</option>
+                    <option value="2">Group 2</option>
+                    <option value="3">Group 3</option>
+                    <option value="4">Group 4</option>
+                </select>
+
                 <label for="messFilter" class="filter-label">Mess Type</label>
  
                 <select id="messFilter" class="filter-select">
@@ -123,6 +133,7 @@
 <div id="siteFooter"></div>
 
 <script src="../scripts/girls-data.js"></script>
+<script src="../scripts/season-data.js"></script>
 <script src="../scripts/tournament-data.js"></script>
 <script src="../scripts/site.js"></script>
 
@@ -131,6 +142,7 @@
 const GIRLS_PER_PAGE = 20;
 
 const statusFilter = document.getElementById("statusFilter");
+const groupFilter = document.getElementById("groupFilter");
 const messFilter = document.getElementById("messFilter");
 const sourceFilter = document.getElementById("sourceFilter");
 const searchBox = document.getElementById("searchBox");
@@ -159,6 +171,7 @@ function createGirlCard(girl) {
 
     card.className = "all-girl-card";
     card.dataset.status = statusKey;
+    card.dataset.group = girl.group;
     card.dataset.name = girl.name;
     card.dataset.messType = getMessKey(girl);
     card.dataset.source = getSourceKey(girl);
@@ -172,7 +185,7 @@ function createGirlCard(girl) {
         <div class="all-girl-info">
             <div class="all-girl-number">Girl ${escapeHTML(girl.id)}</div>
             <div class="all-girl-name">${escapeHTML(girl.name)}</div>
-            <div class="all-status-badge ${statusKey}">${escapeHTML(STATUS_LABELS[statusKey])}</div>
+            <div class="all-status-badge ${statusKey}">${escapeHTML(getTournamentStatus(girl) ? getGirlStatus(girl) : STATUS_LABELS[statusKey])}</div>
             <br>
             <a href="${escapeHTML(getGirlProfileURL(girl.id))}" class="all-profile-button">View Profile</a>
         </div>
@@ -197,12 +210,14 @@ let filteredCards = cards;
 function applyFilters() {
 
     const statusValue = statusFilter.value;
+    const groupValue = groupFilter.value;
     const messValue = messFilter.value;
     const sourceValue = sourceFilter.value;
     const searchValue = searchBox.value.toLowerCase().trim();
 
     filteredCards = cards.filter(card =>
         (statusValue === "all" || card.dataset.status === statusValue) &&
+        (groupValue === "all" || card.dataset.group === groupValue) &&
         (messValue === "all" || card.dataset.messType === messValue) &&
         (sourceValue === "all" || card.dataset.source === sourceValue) &&
         (card.dataset.name || "").toLowerCase().includes(searchValue)
@@ -324,7 +339,7 @@ function goToPage(page) {
 }
 
 
-[statusFilter, messFilter, sourceFilter].forEach(select => {
+[statusFilter, groupFilter, messFilter, sourceFilter].forEach(select => {
     select.addEventListener("change", applyFilters);
 });
 
@@ -333,6 +348,7 @@ searchBox.addEventListener("input", applyFilters);
 resetFilters.addEventListener("click", () => {
 
     statusFilter.value = "all";
+    groupFilter.value = "all";
     messFilter.value = "all";
     sourceFilter.value = "all";
     searchBox.value = "";
