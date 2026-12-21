@@ -10439,22 +10439,27 @@ const girls = {
         ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
         youtube: ""
     },
-    "638": {
-        id: "638",
-        name: "Mia",
-        age: "",
-        bio: "How many members are in KATSEYE? Loser gets GUNGED! #messy #bluey #basketball #quiz #kids #manon",
-        appearance: "",
-        reaction: "",
-        status: "Currently Competing",
-        group: 1,
-        groupNo: 1,
-        from: "What Now",
-        mediaSourceType: "Game Show",
-        messType: "Gunge",
-        ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-        youtube: ""
+"638": {
+    id: "638",
+    name: "Mia",
+    age: "",
+    bio: "How many members are in KATSEYE? Loser gets GUNGED! #messy #bluey #basketball #quiz #kids #manon",
+    appearance: "Mia wears a colourful short-sleeved T-shirt paired with pinkish gym-style workout shorts. Her long red hair is styled into a braided ponytail.",
+    reaction: "Mia appeared reasonably brave when taking part in the challenge. She seemed willing to participate, although her reaction to the gunge was fairly subdued. She received a moderate reaction score, with relatively little effort to get messy.",
+    status: "Currently Competing",
+    group: 1,
+    groupNo: 1,
+    from: "What Now",
+    mediaSourceType: "Game Show",
+    messType: "Gunge",
+    ratings: {
+        appearance: 4,
+        reaction: 3,
+        bravery: 3,
+        messiness: 2
     },
+    youtube: "https://www.youtube.com/embed/TYiLd701iDA"
+},
     "639": {
         id: "639",
         name: "Charlotte",
