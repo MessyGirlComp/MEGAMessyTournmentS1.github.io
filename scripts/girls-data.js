@@ -9435,17 +9435,17 @@ const girls = {
         id: "575",
         name: "Naina",
         age: "",
-        bio: "Moon Hop to the Top! Head-to-Head Race… Winner Gets Gunged!",
-        appearance: "",
-        reaction: "",
+        bio: "",
+        appearance: "Naina wears her school pe uniform and has long blonde hair in a ponytail.",
+        reaction: "She was quite nervours in the gunge tank.",
         status: "Currently Competing",
         group: 1,
         groupNo: 6,
         from: "What Now",
         mediaSourceType: "Game Show",
         messType: "Gunge",
-        ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-        youtube: ""
+        ratings: { appearance: "3", reaction: "3.5", bravery: "3", messiness: "4" },
+        youtube: "https://www.youtube.com/embed/v49h4FOBuj4?si=wE1eifLwesNwh9MS"
     },
     "576": {
         id: "576",
