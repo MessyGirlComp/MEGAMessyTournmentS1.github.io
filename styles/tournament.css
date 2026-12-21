@@ -1,0 +1,6 @@
+.tm-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+.tm-stat { background:white; border-radius:14px; padding:18px; text-align:center; box-shadow:0 5px 20px rgba(0,0,0,.06); }
+.tm-stat-number { display:block; font-size:28px; font-weight:900; }
+.tm-stat-label { font-size:12px; text-transform:uppercase; opacity:.6; }
+.tm-heading { margin:40px 0 18px; text-align:center; }
+.tm-nav { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:40px; }
