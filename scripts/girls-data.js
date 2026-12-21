@@ -17,8 +17,9 @@
 
    index.html
    assets/images/girls/<Group>/<Number in group> - <Name>/
-       e.g. assets/images/girls/1/001 - Amy/A.png
-       A.png first image, B.png second, C.png third, T.png thumbnail
+       e.g. assets/images/girls/1/001 - Amy/001 A.png
+       "<number> A.png" first image, "<number> B.png" second,
+       "<number> C.png" third, "<number> T.png" thumbnail
        (png, jpg or jpeg - the site tries all three)
    scripts/girls-data.js
    scripts/site.js
@@ -55,10 +56,10 @@ function siteURL(path) {
 /* =========================================================
    IMAGE FOLDERS + FILE NAMES
    ---------------------------------------------------------
-   assets/images/girls/<Group>/<Number in group> - <Name>/A.png
+   assets/images/girls/<Group>/<Number in group> - <Name>/<Number> A.png
 
    The group (1-4) and number (groupNo) are stored on each
-   girl below, e.g. Abbie, group 3 #5 -> 3/005 - Abbie/A.png
+   girl below, e.g. Abbie, group 3 #5 -> 3/005 - Abbie/005 A.png
 ========================================================= */
 
 /* Root folder (relative to the site root, with trailing slash) */
@@ -84,9 +85,25 @@ const GIRL_TBA_NAME = "TBA";
 
 /* slot = "A", "B", "C" (profile carousel) or "T" (thumbnail) */
 
+/*
+    File name pattern. Tokens:
+      {groupNo}  her number in the group     (001, padded to 3)
+      {group}    her group number            (1)
+      {slot}     A, B, C or T
+    e.g. Abbie (group 1, #1)  ->  1/001 - Abbie/001 A.png, 001 T.png
+    To change the pattern, edit just this one line.
+*/
+
+const GIRL_IMAGE_NAME_FORMAT = "{groupNo} {slot}";
+
 function girlImageFileName(girl, slot) {
 
-    return `${slot}.${girl.imageExt || "png"}`;
+    const name = GIRL_IMAGE_NAME_FORMAT
+        .replace("{group}", Number(girl.group))
+        .replace("{groupNo}", String(girl.groupNo).padStart(3, "0"))
+        .replace("{slot}", slot);
+
+    return `${name}.${girl.imageExt || "png"}`;
 
 }
 
