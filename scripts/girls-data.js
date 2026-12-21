@@ -10576,17 +10576,17 @@ const girls = {
         id: "646",
         name: "Lexi",
         age: "",
-        bio: "How many DANCE STYLES can you name? Loser gets gunged! #messy #kids #ballet #jazz #hiphop",
-        appearance: "",
-        reaction: "",
+        bio: "",
+        appearance: "Long brown hair, wears a light grey shorts and brown tshirt",
+        reaction: "Was shocked that she lost.",
         status: "Currently Competing",
         group: 1,
         groupNo: 14,
         from: "What Now",
         mediaSourceType: "Game Show",
         messType: "Gunge",
-        ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
-        youtube: ""
+        ratings: { appearance: "4", reaction: "4", bravery: "4", messiness: "4" },
+        youtube: "https://www.youtube.com/embed/uUwStcFejgA"
     },
     "647": {
         id: "647",
