@@ -1,6 +1,5 @@
 /* MEGA Messy Tournament - bracket and matchup screen
-   Drop-in replacement: all class names are unchanged, so bracket-view.js
-   works as is. Thumbnails stay on every entry. */
+   Two-sided layout: use together with the matching bracket-view.js. */
 
 .fb {
     --fb-ink:#141a2b;
@@ -55,12 +54,16 @@
     border-radius:var(--fb-radius);
     scrollbar-width:thin;
 }
-.fb-bracket { display:flex; gap:0; padding:20px 8px; min-width:min-content; align-items:flex-start; }
-.fb-col {
-    width:264px; flex:none; display:grid; gap:10px; padding:0 14px;
-    align-content:start;
-}
+.fb-bracket { display:flex; gap:0; padding:20px 8px; min-width:min-content; align-items:stretch; }
+.fb-col { flex:1 0 264px; max-width:340px; display:flex; flex-direction:column; gap:10px; padding:0 14px; }
+.fb-col:first-child { margin-left:auto; }
+.fb-col:last-child { margin-right:auto; }
 .fb-col + .fb-col { border-left:1px solid var(--fb-line); }
+/* spreads each round so later rounds sit between the matches that feed them */
+.fb-list { flex:1; display:flex; flex-direction:column; justify-content:space-around; gap:10px; }
+/* the middle of the bracket */
+.fb-left + .fb-right { border-left:3px solid var(--fb-accent); }
+.fb-final { background:var(--fb-accent-soft); }
 .fb-col h3 { font-size:16px; font-weight:800; letter-spacing:-.01em; margin:0; }
 .fb-sub { font-size:12.5px; color:var(--fb-muted); margin-top:2px; }
 
@@ -186,7 +189,7 @@ a.fb-card:hover { border-color:var(--fb-gold); }
 .fb-light img { max-width:100%; max-height:90vh; border-radius:8px; }
 
 @media (max-width:700px) {
-    .fb-col { width:236px; }
+    .fb-col { flex-basis:236px; }
     .fb-body { grid-template-columns:minmax(0,1fr); gap:12px; padding:14px; }
     .fb-vs { justify-self:center; width:40px; height:40px; font-size:13px; }
     .fb-nav .fb-btn { flex:1; padding:0 10px; }

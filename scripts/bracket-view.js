@@ -1,6 +1,6 @@
 /* =========================================================
    MEGA MESSY TOURNAMENT - BRACKET + MATCHUP SCREEN
-   Based on the Faceoff Bracket layout. Used by the group
+   Two-sided bracket: both halves meet in the middle. Used by the group
    pages and every tournament stage page.
 
    mountBracket(element, bracket, { waiting: "text" })
@@ -64,31 +64,69 @@ function mountBracket(root, bracket, options = {}) {
             ? `Voting open · ${current.matches.length} matches`
             : "Voting is closed for this round";
 
-    /* ---------- bracket columns ---------- */
+    /* ---------- two-sided bracket columns ---------- */
 
-    const columns = bracket.rounds.map(round => {
+    /* rounds not drawn yet show as empty boxes, so both sides reach the middle */
+    const rounds = bracket.rounds.slice();
+    if (!bracket.complete) {
+        let left = current.n - current.matches.length;
+        let step = 0;
+        while (left > bracket.target) {
+            const count = left - Math.max(bracket.target, Math.ceil(left / 2));
+            if (count < 1) { break; }
+            rounds.push({ name: step++ ? "Later round" : "Next round", n: left, byes: [], matches: Array(count).fill(null), future: true });
+            left -= count;
+        }
+    }
+
+    const emptyEntry = `<span class="fb-ent tba"><span class="fb-box"></span><span class="fb-name">TBA</span></span>`;
+
+    function matchHTML(round, m, i) {
+        if (round.future) { return `<div class="fb-match tbd">${emptyEntry}${emptyEntry}</div>`; }
         const isCurrent = round === current && !bracket.complete;
-        const byes = round.byes.length
-            ? `<div class="fb-sub">${round.byes.length} byes</div>` +
-              round.byes.slice(0, 6).map(id => `<div class="fb-match">${entryHTML(id, "", "Bye")}</div>`).join("") +
-              (round.byes.length > 6 ? `<div class="fb-sub">+ ${round.byes.length - 6} more byes</div>` : "")
+        const side = id => entryHTML(
+            id,
+            m.winner ? (m.winner === id ? "w" : "l") : (picks[m.key] === id ? "mine" : ""),
+            m.winner ? (m.winner === id ? "Won" : "Out") : (picks[m.key] === id ? "Your vote" : "")
+        );
+        const tagName = isCurrent ? "button" : "div";
+        return `<${tagName} class="fb-match" ${isCurrent ? `type="button" data-match="${i}"` : ""}>${side(m.a)}${side(m.b)}</${tagName}>`;
+    }
+
+    /* part: "left", "right" or "final" */
+    function columnHTML(round, part) {
+        const half = list => Math.ceil(list.length / 2);
+        const slice = list => part === "final" ? [0, list.length]
+            : part === "left" ? [0, half(list)] : [half(list), list.length];
+
+        const [from, to] = slice(round.matches);
+        const matches = round.matches.slice(from, to).map((m, k) => matchHTML(round, m, from + k)).join("");
+
+        const sideByes = round.byes.slice(...slice(round.byes));
+        const byes = sideByes.length
+            ? `<div class="fb-sub">${sideByes.length} byes</div>` +
+              sideByes.slice(0, 3).map(id => `<div class="fb-match">${entryHTML(id, "", "Bye")}</div>`).join("") +
+              (sideByes.length > 3 ? `<div class="fb-sub">+ ${sideByes.length - 3} more byes</div>` : "")
             : "";
 
-        const matches = round.matches.map((m, i) => {
-            const side = id => entryHTML(
-                id,
-                m.winner ? (m.winner === id ? "w" : "l") : (picks[m.key] === id ? "mine" : ""),
-                m.winner ? (m.winner === id ? "Won" : "Out") : (picks[m.key] === id ? "Your vote" : "")
-            );
-            const tagName = isCurrent ? "button" : "div";
-            return `<${tagName} class="fb-match" ${isCurrent ? `type="button" data-match="${i}"` : ""}>${side(m.a)}${side(m.b)}</${tagName}>`;
-        }).join("");
+        const count = to - from;
+        const isCurrent = round === current && !bracket.complete;
 
-        return `<div class="fb-col">
-            <div><h3>${esc(round.name)}</h3><div class="fb-sub">${round.n} girls · ${round.matches.length} matches</div></div>
-            ${byes}${matches}
+        return `<div class="fb-col fb-${part}" ${isCurrent && part !== "right" ? "data-current" : ""}>
+            <div><h3>${esc(round.name)}</h3><div class="fb-sub">${round.n} girls · ${count} ${count === 1 ? "match" : "matches"}</div></div>
+            <div class="fb-list">${byes}${matches}</div>
         </div>`;
-    }).join("");
+    }
+
+    /* a single last match sits in the middle on its own */
+    const last = rounds[rounds.length - 1];
+    const hasFinal = last.matches.length === 1 && !last.byes.length;
+    const sideRounds = hasFinal ? rounds.slice(0, -1) : rounds;
+
+    const columns =
+        sideRounds.map(round => columnHTML(round, "left")).join("") +
+        (hasFinal ? columnHTML(last, "final") : "") +
+        sideRounds.slice().reverse().map(round => columnHTML(round, "right")).join("");
 
     const results = bracket.complete
         ? `<div class="fb-cards">${bracket.survivors.map(id => `
@@ -115,9 +153,12 @@ function mountBracket(root, bracket, options = {}) {
 
     loadGirlImages(root);
 
-    /* show the newest round */
+    /* show the current round (left side first) */
     const scroller = root.querySelector(".fb-scroll");
-    scroller.scrollLeft = scroller.scrollWidth;
+    const target = root.querySelector("[data-current]");
+    if (target) {
+        scroller.scrollLeft = target.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
+    }
 
     root.querySelectorAll("[data-tab]").forEach(tab => tab.addEventListener("click", () => {
         root.querySelectorAll("[data-tab]").forEach(t => t.classList.toggle("active", t === tab));
