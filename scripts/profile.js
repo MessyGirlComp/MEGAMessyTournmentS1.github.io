@@ -83,7 +83,7 @@
         location.href = stage && stage !== "groups" ? stageURL(stage) : getGroupURL(girl.group);
     });
 
-    /* ---------- image carousel: A, B, C ---------- */
+    /* ---------- image carousel: A, B ---------- */
 
     const images = [...all("[data-slide-image]")];
     const dots = [...all(".carousel-dot")];
@@ -102,19 +102,7 @@
     images.forEach((img, i) => {
         img.alt = `${girl.name} image ${i + 1}`;
 
-        if (i < 2) {
-            setGirlImage(img, girl, "abc"[i]);
-            return;
-        }
-
-        /* image C: no fallback picture, remove the slide if it's missing */
-        setGirlImage(img, girl, "c", () => {
-            const index = images.indexOf(img);
-            images.splice(index, 1);
-            img.remove();
-            dots.splice(index, 1).forEach(dot => dot.remove());
-            show(current >= images.length ? 0 : current);
-        }, false);
+        setGirlImage(img, girl, "ab"[i]);
     });
 
     /* ---------- ratings ---------- */

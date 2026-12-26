@@ -16,10 +16,10 @@
    Folder layout this expects:
 
    index.html
-   assets/images/girls/<Group>/<Number in group> - <Name>/
-       e.g. assets/images/girls/1/001 - Amy/001 A.png
-       "<number> A.png" first image, "<number> B.png" second,
-       "<number> C.png" third, "<number> T.png" thumbnail
+   assets/images/girls/A/<id>.png      first image
+   assets/images/girls/B/<id>.png      second image
+   assets/images/girls/T/<id>.png      thumbnail
+       e.g. girl 215 -> A/215.png, B/215.png, T/215.png
        (png, jpg or jpeg - the site tries all three)
    scripts/girls-data.js
    scripts/site.js
@@ -56,10 +56,10 @@ function siteURL(path) {
 /* =========================================================
    IMAGE FOLDERS + FILE NAMES
    ---------------------------------------------------------
-   assets/images/girls/<Group>/<Number in group> - <Name>/<Number> A.png
+   assets/images/girls/<A, B or T>/<id>.png
 
-   The group (1-4) and number (groupNo) are stored on each
-   girl below, e.g. Abbie, group 3 #5 -> 3/005 - Abbie/005 A.png
+   The file name is the girl's global ID, e.g. girl 215 ->
+   A/215.png, B/215.png and T/215.png
 ========================================================= */
 
 /* Root folder (relative to the site root, with trailing slash) */
@@ -82,47 +82,6 @@ const GIRL_IMAGE_EXTENSIONS = ["png", "jpg", "jpeg"];
 
 const GIRL_TBA_IMAGE = "?.png";
 const GIRL_TBA_NAME = "TBA";
-
-/* slot = "A", "B", "C" (profile carousel) or "T" (thumbnail) */
-
-/*
-    File name pattern. Tokens:
-      {groupNo}  her number in the group     (001, padded to 3)
-      {group}    her group number            (1)
-      {slot}     A, B, C or T
-    e.g. Abbie (group 1, #1)  ->  1/001 - Abbie/001 A.png, 001 T.png
-    To change the pattern, edit just this one line.
-*/
-
-const GIRL_IMAGE_NAME_FORMAT = "{groupNo} {slot}";
-
-function girlImageFileName(girl, slot) {
-
-    const name = GIRL_IMAGE_NAME_FORMAT
-        .replace("{group}", Number(girl.group))
-        .replace("{groupNo}", String(girl.groupNo).padStart(3, "0"))
-        .replace("{slot}", slot);
-
-    return `${name}.${girl.imageExt || "png"}`;
-
-}
-
-/*
-    Folder names can't contain  \ / : * ? " < > |
-    so those are removed (and doubled spaces tidied up).
-    A folder called  4 Downs With Cam Jordan | 'NFL Slimetime'
-    is therefore  4 Downs With Cam Jordan 'NFL Slimetime'
-*/
-
-function folderSafe(value) {
-
-    return String(value ?? "")
-        .replace(/[\\/:*?"<>|]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-
-}
-
 
 /* =========================================================
    CATEGORY LISTS
@@ -229,13 +188,11 @@ const RATING_CATEGORIES = [
                     slimed, etc. (label follows messType)
    status           "Currently Competing", "Qualified",
                     "Eliminated" ...
-   group            group number (1-4), used for the image folder
-   groupNo          her number inside that group (1-249), used for the
-                    image folder: <group>/<groupNo padded to 3> - <name>/
+   group            group number (1-4)
+   groupNo          her number inside that group (1-249)
    from             title of the source (show / video / etc.)
    mediaSourceType  one of MEDIA_SOURCE_TYPES
    messType         one of MESS_TYPES
-   folderName       (optional) name used in the image folder if it differs from name
    ratings          (optional) scores out of 5, keyed by RATING_CATEGORIES
    showNumber       (optional) override for the number in her image
                     folder name (normally counted automatically
@@ -16325,31 +16282,6 @@ function getGroupURL(groupNumber) {
    IMAGE PATHS
 ========================================================= */
 
-/*
-    Folder for one girl:  assets/images/girls/<Group>/<NNN> - <Name>/
-    Returns "" while she has not been put in a group.
-*/
-
-function getGirlFolderPath(idOrGirl) {
-
-    const girl = typeof idOrGirl === "object" && idOrGirl !== null
-        ? idOrGirl
-        : getGirl(idOrGirl);
-
-    if (!girl || !girl.group || !girl.groupNo) {
-        return "";
-    }
-
-    const folder = folderSafe(
-        `${String(girl.groupNo).padStart(3, "0")} - ${girl.folderName || girl.name}`
-    );
-
-    return siteURL(
-        GIRL_ASSET_ROOT + Number(girl.group) + "/" + encodeURIComponent(folder) + "/"
-    );
-
-}
-
 function getGirlAssetPath(idOrGirl, type) {
 
     const girl = typeof idOrGirl === "object" && idOrGirl !== null
@@ -16364,7 +16296,6 @@ function getGirlAssetPath(idOrGirl, type) {
     const slot = {
         a: "A", first: "A",
         b: "B", second: "B",
-        c: "C", third: "C",
         t: "T", thumbnail: "T", thumb: "T"
     }[String(type).toLowerCase()];
 
@@ -16375,17 +16306,14 @@ function getGirlAssetPath(idOrGirl, type) {
         return "";
     }
 
-    const folder = getGirlFolderPath(girl);
-
-    return folder
-        ? folder + encodeURIComponent(girlImageFileName(girl, slot))
-        : "";
+    return siteURL(
+        `${GIRL_ASSET_ROOT}${slot}/${girl.id}.${girl.imageExt || "png"}`
+    );
 
 }
 
 function getGirlImageA(id)    { return getGirlAssetPath(id, "a"); }
 function getGirlImageB(id)    { return getGirlAssetPath(id, "b"); }
-function getGirlImageC(id)    { return getGirlAssetPath(id, "c"); }
 function getGirlThumbnail(id) { return getGirlAssetPath(id, "t"); }
 
 
@@ -16396,7 +16324,7 @@ function getGirlThumbnail(id) { return getGirlAssetPath(id, "t"); }
    extension until one loads.
 ========================================================= */
 
-/* Fallback image for a type: thumbnail.png for "t", profile.png for a / b / c */
+/* Fallback image for a type: thumbnail.png for "t", profile.png for a / b */
 
 function getGirlFallbackImage(type) {
 
