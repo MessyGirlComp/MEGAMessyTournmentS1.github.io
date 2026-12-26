@@ -628,7 +628,7 @@ const girls = {
         from: "Dick and Dom",
         mediaSourceType: "Game Show",
         messType: "Slime",
-        ratings: { appearance: "", reaction: "", bravery: "", messiness: "" },
+        ratings: { appearance: "4", reaction: "3", bravery: "3", messiness: "4" },
         youtube: "https://www.youtube.com/embed/_E77kfSLzFM"
     },
     "025": {
