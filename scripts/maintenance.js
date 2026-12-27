@@ -12,7 +12,7 @@ const MAINTENANCE_MODE = true;
 (function () {
 
     const root = new URL("../", document.currentScript.src);
-    let preview = false;
+    let preview = true;
 
     try {
         const flag = new URLSearchParams(location.search).get("preview");
